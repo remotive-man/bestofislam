@@ -19,6 +19,7 @@ class WP_Post {
 	public $ID;
 	public $post_content = 'one two three four five six seven eight nine ten';
 	public $post_status = 'publish';
+	public $post_password = '';
 	public $post_title  = '';
 	public function __construct( $id, $img = true ) {
 		$this->ID         = $id;
@@ -119,7 +120,7 @@ function get_post( $p ) {
 	}
 	return $GLOBALS['boi_t']['posts'][ (int) $p ] ?? null;
 }
-function boi_is_unlisted( $p ) {
+function boi_is_unlisted_anywhere( $p ) {
 	return in_array( (int) ( is_object( $p ) ? $p->ID : $p ), $GLOBALS['boi_t']['unlisted'], true );
 }
 function has_post_thumbnail( $p ) {
@@ -187,6 +188,11 @@ $GLOBALS['boi_t']['unlisted'] = array( 2, 4 );
 $r                            = boi_lead_list( boi_t_posts( array( 1 => true, 2 => true, 3 => true, 4 => true, 5 => true, 6 => true, 7 => true ) ), array( 'lead_id' => 4 ) );
 boi_test_check( array( 1, 3, 5, 6, 7 ) === $r['ids'], 'unlisted pieces neither lead nor appear in the list' );
 $GLOBALS['boi_t']['unlisted'] = array();
+$chosen = boi_t_posts( array( 1 => true, 2 => true, 3 => true, 4 => true, 5 => true, 6 => true ) );
+$chosen[1]->post_password = 'hidden';
+$r = boi_lead_list( $chosen, array( 'lead_id' => 2 ) );
+boi_test_check( array( 1, 3, 4, 5, 6 ) === $r['ids'], 'a password blocks both the requested lead and the listing' );
+
 
 $r = boi_lead_list( boi_t_posts( array( 1 => true, 2 => true, 3 => true ) ) );
 boi_test_check( '' === $r['html'], 'three pieces: nothing is drawn and the grid stays as it was' );

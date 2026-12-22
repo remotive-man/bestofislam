@@ -51,7 +51,7 @@ function boi_lead_list( array $posts, array $args = array() ) {
 		array_filter(
 			array_map( 'get_post', $posts ),
 			static function ( $p ) {
-				return $p instanceof WP_Post && 'publish' === $p->post_status && ! ( function_exists( 'boi_is_unlisted' ) && boi_is_unlisted( $p ) );
+				return $p instanceof WP_Post && 'publish' === $p->post_status && empty( $p->post_password ) && ! boi_is_unlisted_anywhere( $p );
 			}
 		)
 	);
@@ -68,7 +68,7 @@ function boi_lead_list( array $posts, array $args = array() ) {
 		}
 		if ( ! $lead ) {
 			$chosen = get_post( $lead_id );
-			if ( $chosen instanceof WP_Post && 'publish' === $chosen->post_status && ! ( function_exists( 'boi_is_unlisted' ) && boi_is_unlisted( $chosen ) ) ) {
+			if ( $chosen instanceof WP_Post && 'publish' === $chosen->post_status && empty( $chosen->post_password ) && ! boi_is_unlisted_anywhere( $chosen ) ) {
 				$lead = $chosen;
 			}
 		}

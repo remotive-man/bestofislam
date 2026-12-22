@@ -252,6 +252,9 @@ for folder in ('content', 'inc/glossary-data', 'inc/data'):
                 errors.append('%s: date marker in number %s' % (os.path.relpath(path, ROOT), broken))
 
 # Article content.
+# Block attributes are JSON nested inside the article string. A valid outer
+# file can still lose its heading, anchor and voting key during rendering.
+entry_ids = {}
 for path in sorted(glob.glob(os.path.join(ROOT, 'content', '*.json'))):
     rel = os.path.relpath(path, ROOT)
     try:
@@ -259,6 +262,19 @@ for path in sorted(glob.glob(os.path.join(ROOT, 'content', '*.json'))):
     except (json.JSONDecodeError, KeyError, TypeError) as e:
         errors.append('%s: invalid article JSON (%s)' % (rel, e))
         continue
+    for match in re.finditer(r'<!-- wp:bestofislam/entry\b(.*?)-->', c, re.S):
+        try:
+            attrs = json.loads(match.group(1))
+            uid = attrs['entryId']
+            if not isinstance(uid, str) or not re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', uid, re.I):
+                raise ValueError('invalid entryId')
+            if not isinstance(attrs.get('title'), str) or not attrs['title'].strip():
+                raise ValueError('missing entry title')
+            if uid.lower() in entry_ids:
+                raise ValueError('duplicate entryId also in ' + entry_ids[uid.lower()])
+            entry_ids[uid.lower()] = rel
+        except (ValueError, TypeError, KeyError) as exc:
+            errors.append('%s: invalid entry block at offset %d (%s)' % (rel, match.start(), exc))
     if c.count('<!-- wp:bestofislam/entry') != c.count('<!-- /wp:bestofislam/entry -->'):
         errors.append('%s: unbalanced entry blocks' % rel)
     if c.count('<!-- wp:paragraph') != c.count('<!-- /wp:paragraph -->'):
