@@ -9,7 +9,8 @@ versioning.
 ### Changed
 
 - Reworked 265 article openings and 258 excerpts. Added comparisons of population shares and of the examples in Jude and 2 Peter. Corrected six list headlines and two abstracts.
-- Added primary or editorial references to six glossary entries. The glossary still contains 818 terms. Its data version is 39.
+- Checked disputed readings in twelve articles and distinguished reports, dates and grades for specific chains. Added checks for broken figures and nested links.
+- Revised the evidence in 56 glossary entries. The glossary still contains 818 terms. Its data version is 39.
 - Show the editor’s picks with excerpts and use selected investigations by default. Explain advertising choices in the privacy notice.
 - Withhold Site Kit AdSense tags on utility views and honour existing blocks. Leave search directives unchanged.
 

@@ -39,6 +39,11 @@ def plain(text):
     return ' '.join(html.unescape(re.sub('<[^>]+>', ' ', text)).split())
 
 
+def argument_text(body):
+    text = body.partition('<!-- wp:bestofislam/entry')[2].partition('-->')[2].partition('>Notes</')[0]
+    return plain(re.sub(r'</?a\b[^>]*>', '', text, flags=re.I))
+
+
 def slug(text):
     return re.sub('[^a-z0-9]+', '-', text.lower()).strip('-')
 
@@ -48,6 +53,19 @@ def write(path, rows):
         return "'" + value if isinstance(value, str) and value.lstrip().startswith(('=', '+', '-', '@')) else value
     with path.open('w', newline='', encoding='utf-8') as out:
         csv.writer(out, lineterminator='\n').writerows([safe(cell) for cell in row] for row in rows)
+
+
+# Count documented checks only. Neither a populated field nor an inline link
+# establishes that a source supports the surrounding text.
+with (ROOT / '.github/review/CITATION-REVIEW.csv').open(encoding='utf-8', newline='') as stream:
+    claims = Counter(row['Article URL'] for row in csv.DictReader(stream))
+
+
+def status(url, scope='Structure checked'):
+    n = claims[url]
+    if n:
+        return f"{scope}. {n} claim {'check' if n == 1 else 'checks'} logged"
+    return scope
 
 
 seed = data('inc/data/seed.json')
@@ -102,6 +120,8 @@ for key, article in items.items():
         fixes.append('Block quotes escaped')
     if earlier.partition('>Notes</')[2] != body.partition('>Notes</')[2]:
         fixes.append('Notes')
+    if argument_text(earlier) != argument_text(body):
+        fixes.append('Article text')
     counts.update(fixes)
     main, end = re.split(r'<h[2-4][^>]*>Notes</h[2-4]>', body, maxsplit=1)
     paragraphs = re.findall(r'<p\b[^>]*>(.*?)</p>', main, re.S)
@@ -111,7 +131,7 @@ for key, article in items.items():
         notes.append([url, n, plain(para), plain(ref), ' | '.join(re.findall('href="(.*?)"', ref)), 'Check against source'])
     records.append([key, url, article['title'], 'Article', 'Scheduled' if future else 'Due', ', '.join(issues),
                     json.loads(entries[0])['title'], 'Verify claims and notes', ', '.join(fixes) or 'Retain',
-                    'Structure checked', 'Future' if future else 'Check live', 'Hold' if future else 'Review',
+                    status(url), 'Future' if future else 'Check live', 'Hold' if future else 'Review',
                     'Full source review', release, len(refs)])
 
 terms, letters = {}, Counter()
@@ -124,13 +144,22 @@ for path in sorted((ROOT / 'inc/glossary-data').glob('*.json')):
         initial = unicodedata.normalize('NFD', term['title'].lstrip("ʿʾ‘’'` "))[0].lower()
         letters[initial if initial.isascii() and initial.isalpha() else 'other'] += 1
         check = not any(term.get(k) for k in ('sources', 'faruqi', 'lexicon', 'quran_ref'))
+        url = SITE + 'glossary/' + key + '/'
+        issue = ''
+        if check:
+            text = ' '.join([term['def'], *term.get('what', []), term.get('misread', '')])
+            if re.search(r"""<a\b[^>]*\bhref=["']https?://""", text, re.I):
+                issue = 'Review inline citations'
+            else:
+                issue = 'Check for missing evidence'
+            counts[issue] += 1
         changed = before.get(key) != term
         counts['glossary edits'] += changed
         counts['no dedicated source field populated'] += check
-        records.append(['term/' + key, SITE + 'glossary/' + key + '/', term['title'], 'Glossary', 'Bundled',
-                        'Check inline sources' if check else '', plain(term['def']),
-                        'Check sourcing and distinct use', 'Added source comparison' if changed else 'Retain for review',
-                        'Structure checked', 'Check live', 'Review', 'Individual review', '', ''])
+        records.append(['term/' + key, url, term['title'], 'Glossary', 'Bundled',
+                        issue, plain(term['def']),
+                        'Check sourcing and distinct use', 'Updated evidence' if changed else 'Retain for review',
+                        status(url), 'Check live', 'Review', 'Individual review', '', ''])
 
 # Fixed observations from the 22 December public review. Apply only to a
 # matching pair. Regenerating the inventory does not repeat any HTTP check.
@@ -153,7 +182,7 @@ for key, rule in data('inc/data/glossary-merges.json').items():
 
 def screen(kind, route, title, purpose, ads='Exclude', action='Site Kit block'):
     records.append([kind + '/' + route, SITE + route, title, kind, 'Route', '', purpose, 'Review rendering',
-                    action, 'Template only', 'Check live', ads, 'Verify live', '', ''])
+                    action, status(SITE + route, 'Template only'), 'Check live', ads, 'Verify live', '', ''])
 
 
 for key, page in seed['pages'].items():
@@ -176,6 +205,9 @@ for route, view in [('?s={query}', 'Search'), ('author/{slug}/', 'Author'), ('?a
                     ('page/{n}/', 'Pagination'), ('{missing}/', '404')]:
     screen('View pattern', route, view, 'Query-dependent view')
 
+missing = set(claims) - {row[1] for row in records[1:]}
+if missing:
+    raise ValueError('Claim log has unknown destinations: ' + ', '.join(sorted(missing)))
 write(args.out / 'CONTENT-REVIEW.csv', records)
 write(args.out / 'GLOSSARY-REDIRECTS.csv', redirects)
 if args.notes:

@@ -24,6 +24,8 @@ import os
 import re
 import sys
 
+from content_checks import check_text
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 errors = []
 
@@ -244,12 +246,15 @@ try:
 except (KeyError, TypeError, OSError, ValueError) as exc:
     errors.append('glossary merges or questions: %s' % exc)
 
-# A date label must never split a number into two pieces.
+# Decode JSON before looking for broken figures and nested links.
 for folder in ('content', 'inc/glossary-data', 'inc/data'):
     for path in sorted(glob.glob(os.path.join(ROOT, folder, '*.json'))):
         with open(path, encoding='utf-8') as stream:
-            for broken in re.findall(r'\b\d+\s+(?:CE|BCE|AH|BH)[,.]\d+', stream.read()):
-                errors.append('%s: date marker in number %s' % (os.path.relpath(path, ROOT), broken))
+            try:
+                for issue in check_text(json.load(stream)):
+                    errors.append('%s: %s' % (os.path.relpath(path, ROOT), issue))
+            except json.JSONDecodeError as exc:
+                errors.append('%s: invalid JSON (%s)' % (os.path.relpath(path, ROOT), exc))
 
 # Article content.
 # Block attributes are JSON nested inside the article string. A valid outer

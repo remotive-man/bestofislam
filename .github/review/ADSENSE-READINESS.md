@@ -5,7 +5,7 @@
 ## Reasons to hold the review
 
 1. The earlier public snapshot changed during review. The [short FAQ address](https://bestofislam.org/faq/) now opens the [questions section](https://bestofislam.org/frequently-asked-questions/#objections). The glossary count now matches all 818 bundled entries. All ten old spellings reached their intended pages in the final check. The exact HTTP status and number of hops still need confirmation. This verifies selected public results from the previous work. The changes on this branch still need staging and deployment.
-2. The [editorial review](CONTENT-QUALITY-AUDIT.md) found recurring introductions, disconnected reading paths and an unreadable entry heading. The branch addresses these issues. Check the actual WordPress copies for edits that the theme preserves. Review source coverage and the distinctive contribution of remaining articles and definitions, especially the entries marked for inline source checks.
+2. The [editorial review](CONTENT-QUALITY-AUDIT.md) found recurring introductions, disconnected reading paths and an unreadable entry heading. The branch addresses these issues. Check the actual WordPress copies for edits that the theme preserves. Review source coverage and the distinctive contribution of remaining articles and definitions, especially the 45 entries marked for inline source checks. The [claim log](CITATION-REVIEW.csv) records 107 specific checks. None grants clearance to a whole page.
 3. Neither active ad placement nor the account’s Auto ads settings were confirmed. No audience history was established in this review. Examine actual returning readers, referrals and page use over time. There is no traffic target inferred here from the rejection.
 
 ## Advertising and search

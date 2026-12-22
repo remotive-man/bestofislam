@@ -167,7 +167,7 @@ Bundled resources keep their owners' licences. docs/CREDITS.md lists each one wi
 == Changelog ==
 
 = 1.226.0 =
-Revised article introductions and cards, added two comparisons and expanded six glossary entries. Public lists omit protected articles. Site Kit skips utility screens for AdSense.
+Revised article introductions and cards, added two comparisons, checked disputed citations in twelve articles and expanded the evidence in 56 glossary entries. Public lists omit protected articles. Site Kit skips utility screens for AdSense.
 
 = 1.225.0 =
 The questions link opens the full list. Ten pairs of Glossary entries now share definitions. Seven articles have revised introductions or evidence.

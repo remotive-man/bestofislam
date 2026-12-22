@@ -6,6 +6,10 @@ This file records the checks made on the notes of the site's articles, as `.clau
 
 The repository review records the precise sources and passages checked for the population figures, the word-count discrepancy, parallels between Jude and 2 Peter, the glossary examples and selected historical dates. Each finding applies only to the claim examined. The note inventory covers 4,082 numbered notes. Use `python3 bin/review-inventory.py --notes /tmp/boi-notes.csv` in a full checkout to list them for review.
 
+The follow-up covered twelve revised articles and the wording already in the ethics article. In the account of Salman, the assessment of a chain through Kathir concerns the household saying. The account of his visit to Abu al-Darda in Bukhari 1968 stands separately. In the entry on Baca, al-Tabari’s reports concern the scope of Bakka. Those reports cannot locate the valley in Psalm 84.
+
+The repository file `.github/review/CITATION-REVIEW.csv` records 107 checks across 21 articles, the FAQ and 56 glossary entries. Some checks concern different uses of the same source. The release archive omits the review records.
+
 ## How a note is checked
 
 - **Quran.** Verse read on Quran.com; English translated by A. Yusuf Ali (Quran.com translation 22), read on Quran.com.

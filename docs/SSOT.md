@@ -7,6 +7,8 @@ theme. Amend this file whenever a decision here is superseded.
 
 An article opens with the evidence or question that makes its argument distinct. Its card ends with a specific invitation, within the existing 150-character limit. The voice check compares closing sentences. The Display tab still controls the front-page choices. Without a usable selection, `boi_front_picks()` supplies three investigations with public reserves. Entry count no longer determines prominence.
 
+The review inventory counts checks recorded against each URL in the citation log. It distinguishes a dedicated source field, a reference embedded in an explanation and a claim checked against a passage. Each article and definition still requires an editorial decision before approval.
+
 Only a current, public, correctly synced destination can replace an old glossary spelling. Rank Math owns the redirects. The Site Kit AdSense filters in `inc/site-kit.php` can withhold a tag and leave existing exclusions intact. They never insert one or change indexing.
 
 ## Scope

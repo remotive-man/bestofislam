@@ -10,7 +10,7 @@ for the decisions behind the design, `CHANGELOG.md` for the history,
 
 The full [content review prompt](.github/ADSENSE-REMEDIATION.md) lives in the repository. The release archive omits it.
 
-Glossary version 39 adds six source comparisons and retains the ten spelling pairs combined in version 38. `inc/data/glossary-merges.json` records the old names and destinations. After the sync finishes, `boi_glossary_merge_rules()` checks the published destinations and saved fingerprints. Rank Math handles each eligible 301 before `boi_glossary_archive_merge()` moves the older copy to draft. Check the upgrade notes for exceptions. The footer links straight to the questions section. The `render_block_data` filter updates saved copies of that link.
+Glossary version 39 revises the evidence in 56 entries and retains the ten spelling pairs combined in version 38. `inc/data/glossary-merges.json` records the old names and destinations. After the sync finishes, `boi_glossary_merge_rules()` checks the published destinations and saved fingerprints. Rank Math handles each eligible 301 before `boi_glossary_archive_merge()` moves the older copy to draft. Check the upgrade notes for exceptions. The footer links straight to the questions section. The `render_block_data` filter updates saved copies of that link.
 
 The [review record](.github/review/CONTENT-QUALITY-AUDIT.md) documents the article and glossary checks, source readings and outstanding work. The release archive omits these records. The front page uses the editor’s chosen articles first. If none are available, it starts with three investigations that readers can check against the original evidence.
 
