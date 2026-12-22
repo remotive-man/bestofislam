@@ -93,12 +93,14 @@
   "type": "person",
   "ar": "جعفر الصادق",
   "tr": "Jaʿfar al-Ṣādiq",
-  "def": "A great scholar of Medina (d. 765 CE), a descendant of the Prophet (peace be upon him) and a teacher admired by Muslims of every school.",
+  "def": "Jafar ibn Muhammad al-Sadiq (d. 765 CE), a scholar of Medina and a descendant of the Prophet (peace be upon him).",
   "what": [
-   "Jafar ibn Muhammad al-Sadiq, “the truthful”, a great-grandson of Husayn, taught in Medina under the Umayyad and early Abbasid dynasties. Students of fiqh and hadith came to him, among them, according to some accounts, Abu Hanifa and Malik. He was known for his piety, his learning in hadith and Quranic interpretation, and his generosity."
+   "His epithet <em>al-Sadiq</em> means “the truthful”. His circle in Medina included students of hadith, theology and law. Sunni and Shia writers both preserve his teachings."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "Why does his name carry different weight in different collections? In <a href=\"https://www.iranicaonline.org/articles/jafar-al-sadeq-i-life/\"><em>Encyclopaedia Iranica</em>’s account of his life</a>, Sunni scholars cite him as a jurist and transmitter of hadith. Shia scholars who recognise him as an imam also record his own words and actions as religious authorities."
+  ],
   "terms": [
    "husayn-ibn-ali",
    "ali-ibn-abi-talib",
@@ -643,12 +645,14 @@
   "type": "person",
   "ar": "الجنيد",
   "tr": "al-Junayd",
-  "def": "A Baghdad scholar and Sufi (d. 910 CE) known as “the master of the group”, who kept the Sufi path in line with the law.",
+  "def": "A jurist and Sufi teacher of Baghdad who died in 297 AH, around 910 CE.",
   "what": [
-   "Junayd taught that the path of Sufism is bound by the Quran and the Sunna, and held that sobriety, with strict adherence to law, is a higher state than the ecstasy of those who lose themselves. He was a jurist of the school of Abu Thawr, and his letters and sayings are studied across Sufi orders."
+   "Junayd studied law with Abu Thawr and kept company with Sari al-Saqati, his uncle. His teaching on sobriety concerned what a person could say and do after an intense spiritual experience. The obligations of worship remained in force."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "Two similar names have caused confusion over his legal training. <a href=\"https://islamansiklopedisi.org.tr/cuneyd-i-bagdadi\">Süleyman Ateş, writing in the TDV encyclopaedia</a>, distinguishes Abu Thawr, in whose circle Junayd gave legal opinions, from Sufyan al-Thawri, whose school a later biographer assigned him to."
+  ],
   "terms": [
    "sufism",
    "ihsan"

@@ -161,18 +161,22 @@
   "type": "group",
   "ar": "",
   "tr": "",
-  "def": "A small modern movement following Rashad Khalifa (d. 1990) that accepts only the Quran.",
+  "def": "Followers of Rashad Khalifa (d. 1990), who claimed to find a numerical code based on nineteen in the Quran.",
   "what": [
-   "Rashad Khalifa, an Egyptian-American biochemist, claimed to have found a numerical code based on 19 in the Quran, and rejected the hadith. He denied the last two verses of Surah 9. The Quran itself answers these claims: it tells believers to obey the Messenger (<a href=\"https://corpus.quran.com/translation.jsp?chapter=4&amp;verse=59\">4:59</a>, <a href=\"https://corpus.quran.com/translation.jsp?chapter=59&amp;verse=7\">59:7</a>), and the verses were recited and written down from the time of the Prophet (peace be upon him)."
+   "Khalifa rejected the authority of hadith. He also challenged the last two verses of Surah al-Tawba. These are separate claims. A reader who questions hadith does not necessarily accept Khalifa’s arithmetic or his conclusions about the text of the Quran."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "Compare <a href=\"https://submission.org/App24.html\">Khalifa’s Appendix 24</a> with <a href=\"https://sunnah.com/bukhari:4986\">Sahih al-Bukhari 4986</a>. The appendix rejects verses 128 and 129 on numerical grounds. Zayd ibn Thabit’s account of collecting the Quran identifies the closing passage and the person with whom he found it. On the obligation to obey the Messenger, see <a href=\"https://corpus.quran.com/translation.jsp?chapter=4&amp;verse=59\">Quran 4:59</a> and <a href=\"https://corpus.quran.com/translation.jsp?chapter=59&amp;verse=7\">Quran 59:7</a>."
+  ],
   "terms": [
    "hadith",
    "sunnah",
    "quran"
   ],
-  "articles": [],
+  "articles": [
+   "authority-of-the-sunnah-quran-alone"
+  ],
   "aliases": [
    "Submitters",
    "Quranists",
@@ -493,12 +497,14 @@
   "type": "group",
   "ar": "كبروية",
   "tr": "Kubrawiyya",
-  "def": "A Sufi order founded by Najm al-Din Kubra (d. 1221 CE) in Central Asia, which is also found among Muslims in China.",
+  "def": "A Sufi order named after Najm al-Din Kubra of Khwarazm, who died in 1221 CE.",
   "what": [
-   "Najm al-Din Kubra of Khwarazm taught a method of remembrance with visions of colours and the stages of the soul, and died fighting the Mongols at the fall of Khiva. His order spread to Persia, India and China, where Dru Gladney found it small among the Hui."
+   "Kubra recorded experiences that arose during spiritual exercises. Later teachers of the order, including Najm al-Din Daya Razi and Ala al-Dawla Simnani, continued to study and interpret such accounts."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "The <a href=\"https://www.iranicaonline.org/articles/kobrawiya-i-the-eponym/\">biography of Kubra in <em>Encyclopaedia Iranica</em></a> compares accounts of his training. In one account the teacher Ruzbihan sprinkles water on him and Kubra describes a vision. Another writer gives a different sequence of teachers. The two accounts help explain why lists of Kubra’s teachers can differ."
+  ],
   "terms": [
    "sufism",
    "hui"

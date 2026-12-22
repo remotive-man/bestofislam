@@ -50,12 +50,14 @@
   "type": "book",
   "ar": "تفسير الجلالين",
   "tr": "Tafsīr al-Jalālayn",
-  "def": "A short commentary on the whole Quran, written by two scholars both named Jalal al-Din.",
+  "def": "A concise commentary on the Quran by two scholars, each named Jalal al-Din.",
   "what": [
-   "Jalal al-Din al-Mahalli (d. 1459 CE) began it from Surah al-Kahf to the end and his student Jalal al-Din al-Suyuti (d. 1505) completed it from al-Baqara to al-Isra. Its brevity, in about a line to a verse, has made it a first textbook of tafsir in Muslim schools."
+   "Jalal al-Din al-Mahalli began with al-Kahf, chapter 18, and continued to the end of the Quran. He then wrote on al-Fatiha, the opening chapter. His student Jalal al-Din al-Suyuti completed the work."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "To find the author of a particular comment, check the chapter number. Al-Suyuti wrote on chapters 2 to 17, from al-Baqara to al-Isra. Al-Mahalli wrote on chapter 1 and chapters 18 to 114. See <a href=\"https://shamela.ws/book/12393/232\"><em>Al-Tafsīr wa-l-mufassirūn</em>, vol. 1, p. 238</a>, which quotes al-Suyuti’s own account of the division."
+  ],
   "terms": [
    "tafsir",
    "quran",
