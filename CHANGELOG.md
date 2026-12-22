@@ -4,6 +4,21 @@ All notable changes to the Best of Islam child theme are recorded here. The
 format follows Keep a Changelog, and the project adheres to semantic
 versioning.
 
+## [1.226.0] - 2026-12-22
+
+### Changed
+
+- Reworked 265 article openings and 258 excerpts. Added comparisons of population shares and of the examples in Jude and 2 Peter. Corrected six list headlines and two abstracts.
+- Added primary or editorial references to six glossary entries. The glossary still contains 818 terms. Its data version is 39.
+- Show the editor’s picks with excerpts and use selected investigations by default. Explain advertising choices in the privacy notice.
+- Withhold Site Kit AdSense tags on utility views and honour existing blocks. Leave search directives unchanged.
+
+### Fixed
+
+- Replaced eleven links to scheduled articles. Repaired a quoted WordPress heading and checked every entry ID. A reference to Surah Yunus now identifies the Quran explicitly.
+- Keep protected or unlisted destinations out of recommendations. Check the current text before a glossary merge and leave the original published on failed writes or redirect saves.
+- Keep everyday uses of custom and customs free of automatic links. Recognise Urf as a legal term.
+
 ## [1.225.0] - 2026-12-21
 
 ### Fixed

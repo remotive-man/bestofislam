@@ -142,7 +142,7 @@
         "content\/monogenes-only-begotten.json": "def06bb456321180352e6b871387be27",
         "content\/moon-craters.json": "74e76cd900b6168b438379608ac00749",
         "content\/morality-without-god.json": "963b20183cbefd12eb390fa359e3199f",
-        "content\/mosques-adapt-to-place.json": "94b09812a4da4ddd8eb0d27075f7270c",
+        "content\/mosques-adapt-to-place.json": "f3c1d140cc37a94745587877977d3059",
         "content\/muhammad-and-the-hebrew-prophets.json": "b26ccbc3104aed6333ef091ced896cdb",
         "content\/muhammad-false-prophet-claim.json": "300a408547d4a9da0200f70f45d3ddfc",
         "content\/muhammad-never-wrote-it-down.json": "c762ff7cfef5b783ce63933b55b5a42b",
@@ -274,5 +274,5 @@
         "inc\/data\/seed.json": "57f8245170f0522e6a556853fa87c26d",
         "inc\/data\/supersedes.json": "4edd782755a3f5717f6d34721f4bf23d"
     },
-    "checksum": "bbc066e64a9fa04f11f67c7259392ebd"
+    "checksum": "51e489ecc9bd89951ff6bdca9378e0d3"
 }

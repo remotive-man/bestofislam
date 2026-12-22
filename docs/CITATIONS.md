@@ -2,6 +2,10 @@
 
 This file records the checks made on the notes of the site's articles, as `.claude/VOICE.md` and SSOT D64 require. Each check asks two questions: does the source exist as cited, and does it say what the article says it says.
 
+## 22 December 2026
+
+The repository review records the precise sources and passages checked for the population figures, the word-count discrepancy, parallels between Jude and 2 Peter, the glossary examples and selected historical dates. Each finding applies only to the claim examined. The note inventory covers 4,082 numbered notes. Use `python3 bin/review-inventory.py --notes /tmp/boi-notes.csv` in a full checkout to list them for review.
+
 ## How a note is checked
 
 - **Quran.** Verse read on Quran.com; English translated by A. Yusuf Ali (Quran.com translation 22), read on Quran.com.

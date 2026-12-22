@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.225.0
+Stable tag: 1.226.0
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -165,6 +165,9 @@ Bundled resources keep their owners' licences. docs/CREDITS.md lists each one wi
 * Code carried under GPLv2-or-later and MIT grants: the notices those licences require are kept in docs/CREDITS.md.
 
 == Changelog ==
+
+= 1.226.0 =
+Revised article introductions and cards, added two comparisons and expanded six glossary entries. Public lists omit protected articles. Site Kit skips utility screens for AdSense.
 
 = 1.225.0 =
 The questions link opens the full list. Ten pairs of Glossary entries now share definitions. Seven articles have revised introductions or evidence.
@@ -791,6 +794,9 @@ The questions link opens the full list. Ten pairs of Glossary entries now share 
 Earlier releases are in CHANGELOG.md.
 
 == Upgrade Notice ==
+
+= 1.226.0 =
+Back up the database and theme. Let Glossary version 39 finish, check the Rank Math redirects and compare local edits with the new articles. Review the privacy notice and any advertising plugins in use.
 
 = 1.225.0 =
 Back up the database. Once the Glossary update finishes, visit the dashboard with Rank Math Redirections active. Check old addresses and any entries you edited.

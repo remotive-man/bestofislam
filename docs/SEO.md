@@ -5,6 +5,12 @@ list of structured data that Google Search supports, and how it behaves beside
 Rank Math. The theme makes the site legible. It does not try to manipulate
 ranking, and the guide itself says to write for readers first.
 
+## Advertising and search visibility
+
+Site Kit applies `googlesitekit_adsense_tag_blocked` and `googlesitekit_adsense_tag_amp_blocked` when registering AdSense tags. Both filters preserve existing blocks. They exclude search, archives, attachments, errors, previews, feeds, embeds, protected and unlisted pages, the glossary directory, contact forms, privacy, memes and the HTML sitemap. Individual glossary definitions remain subject to editorial review. Standalone snippets, tag managers and other plugins have separate controls.
+
+The filters do not alter canonicals, sitemaps, robots directives or consent. Check the active injector and Auto ads settings in the publisher account. Check the privacy notice against the actual vendors before enabling advertising.
+
 ## Starter Guide, page by page
 
 | Guide topic | What the theme does | Where |
