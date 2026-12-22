@@ -132,14 +132,23 @@ for path in sorted((ROOT / 'inc/glossary-data').glob('*.json')):
                         'Check sourcing and distinct use', 'Added source comparison' if changed else 'Retain for review',
                         'Structure checked', 'Check live', 'Review', 'Individual review', '', ''])
 
+# Fixed observations from the 22 December public review. Apply only to a
+# matching pair. Regenerating the inventory does not repeat any HTTP check.
+observed = {
+    'amanah': 'amana', 'hijrah': 'hijra', 'jizyah': 'jizya', 'akhirah-al': 'akhira',
+    'jahiliyyah-al': 'jahiliyya', 'fatihah-al': 'fatiha', 'shariah-al': 'sharia',
+    'waliyy': 'wali', 'shafaah': 'intercession', 'urf-al': 'custom'
+}
 redirects = [['Previous URL', 'Destination URL', 'Reason for consolidation', 'Alternative spellings retained',
               'Redirect type', 'Implementation status', 'Verification status']]
 for key, rule in data('inc/data/glossary-merges.json').items():
     dest = rule['target']
     aliases = terms[dest]['aliases']
+    checked = ('Reached target on 2026-12-22, status code unverified'
+               if observed.get(key) == dest else 'Check live')
     redirects.append([SITE + 'glossary/' + key + '/', SITE + 'glossary/' + dest + '/', 'Alternate name of ' +
                       terms[dest]['title'], ' | '.join(aliases), '301 exact', 'Rank Math after successful sync',
-                      ('Alias present' if rule['title'] in aliases else 'Check alias') + ', live pending'])
+                      ('Alias present' if rule['title'] in aliases else 'Check alias') + '. ' + checked])
 
 
 def screen(kind, route, title, purpose, ads='Exclude', action='Site Kit block'):
