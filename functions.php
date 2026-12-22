@@ -49,6 +49,7 @@ $boi_load = array(
 	BOI_DIR . '/inc/social-meta.php',
 	BOI_DIR . '/inc/rank-math.php',
 	BOI_DIR . '/inc/unlist.php',
+	BOI_DIR . '/inc/site-kit.php',
 	BOI_DIR . '/inc/search-permalinks.php',
 	BOI_DIR . '/inc/reading-progress.php',
 	BOI_DIR . '/inc/login.php',

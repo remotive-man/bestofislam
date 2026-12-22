@@ -905,7 +905,7 @@ function boi_render_display_tab( $opts ) {
 	boi_opt_row_open( __( "Editor's picks", 'bestofislam' ), 'boi-picks' );
 	?>
 	<input type="text" class="regular-text" id="boi-picks" name="<?php echo esc_attr( $key ); ?>[picks]" value="<?php echo esc_attr( $opts['picks'] ); ?>" placeholder="same-god, islamic-dilemma, haman-anachronism" aria-describedby="boi-picks-help" />
-	<p class="description" id="boi-picks-help"><?php esc_html_e( 'Up to three post slugs, comma-separated. Leave empty to show the three longest lists.', 'bestofislam' ); ?></p>
+	<p class="description" id="boi-picks-help"><?php esc_html_e( 'Up to three post slugs, comma-separated. Leave empty to show the investigations on word counts, 2 Peter and population growth.', 'bestofislam' ); ?></p>
 	<?php
 	boi_opt_row_close();
 	boi_opt_card_close();

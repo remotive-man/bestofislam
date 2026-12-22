@@ -96,7 +96,7 @@ function boi_hero_stack_set( $post ) {
  * @return array[] Sets from boi_hero_stack_set().
  */
 function boi_hero_stack_sets() {
-	$cached = get_transient( 'boi_hero_sets_v2' );
+	$cached = get_transient( 'boi_hero_sets_v3' );
 
 	if ( is_array( $cached ) && $cached ) {
 		return $cached;
@@ -108,7 +108,7 @@ function boi_hero_stack_sets() {
 		foreach ( array_keys( boi_reading_positions() ) as $slug ) {
 			$candidate = get_page_by_path( $slug, OBJECT, 'post' );
 
-			if ( $candidate && 'publish' === $candidate->post_status && ! boi_is_unlisted( $candidate ) ) {
+			if ( $candidate && 'publish' === $candidate->post_status && empty( $candidate->post_password ) && ! boi_is_unlisted_anywhere( $candidate ) ) {
 				$posts[ $candidate->ID ] = $candidate;
 				break;
 			}
@@ -131,7 +131,7 @@ function boi_hero_stack_sets() {
 	);
 
 	foreach ( $more as $candidate ) {
-		if ( ! isset( $posts[ $candidate->ID ] ) && ! boi_is_unlisted( $candidate ) ) {
+		if ( ! isset( $posts[ $candidate->ID ] ) && empty( $candidate->post_password ) && ! boi_is_unlisted_anywhere( $candidate ) ) {
 			$posts[ $candidate->ID ] = $candidate;
 		}
 	}
@@ -153,7 +153,7 @@ function boi_hero_stack_sets() {
 	// While JPEGs are being converted to AVIF (inc/avif-only.php) the sets
 	// are not cached, so no cached set names a JPEG the conversion deletes.
 	if ( $sets && get_option( 'boi_jpeg_done' ) === BOI_VERSION ) {
-		set_transient( 'boi_hero_sets_v2', $sets, HOUR_IN_SECONDS );
+		set_transient( 'boi_hero_sets_v3', $sets, HOUR_IN_SECONDS );
 	}
 
 	return $sets;
@@ -258,8 +258,7 @@ function boi_site_counts() {
  */
 function boi_flush_site_counts() {
 	delete_transient( 'boi_site_counts' );
-	delete_transient( 'boi_auto_picks' );
-	delete_transient( 'boi_hero_sets_v2' );
+	delete_transient( 'boi_hero_sets_v3' );
 	delete_transient( 'boi_reading_urls' );
 }
 add_action( 'save_post_post', 'boi_flush_site_counts' );
@@ -302,73 +301,42 @@ function boi_render_stats() {
 }
 
 /**
- * Editor's picks. Slugs are set on the Display tab; without them the three
- * listicles with the most entries stand in.
- *
- * @return string
+ * Keep hand-picked articles in the requested order. The default list
+ * includes reserves in case a piece is unpublished or locally unlisted.
  */
-function boi_render_picks() {
+function boi_front_picks() {
 	$options = boi_get_options();
 	$slugs   = array_filter( array_map( 'sanitize_title', explode( ',', (string) $options['picks'] ) ) );
-	$posts   = array();
-
-	foreach ( $slugs as $slug ) {
-		$post = get_page_by_path( $slug, OBJECT, 'post' );
-
-		if ( $post && 'publish' === $post->post_status && ! boi_is_unlisted( $post ) ) {
-			$posts[] = $post;
-		}
-	}
-
-	if ( empty( $posts ) ) {
-		$top = get_transient( 'boi_auto_picks' );
-
-		if ( ! is_array( $top ) ) {
-			// The entry count is kept as post meta on save, so the largest lists
-			// come from one ordered query over every listicle, not a sample.
-			$ranked = get_posts(
-				array(
-					'post_type'      => 'post',
-					'posts_per_page' => 3,
-					'no_found_rows'  => true,
-					'meta_key'       => '_boi_entry_count', // phpcs:ignore WordPress.DB.SlowDBQuery
-					'orderby'        => 'meta_value_num',
-					'order'          => 'DESC',
-				)
-			);
-
-			$all = get_posts(
-				array(
-					'post_type'      => 'post',
-					'posts_per_page' => 200,
-					'no_found_rows'  => true,
-					'meta_query'     => array(
-						array(
-							'key'     => BOI_LISTICLE_META,
-							'compare' => 'EXISTS',
-						),
-					),
-				)
-			);
-
-			if ( count( $ranked ) >= 3 ) {
-				$top = array_map( 'intval', wp_list_pluck( $ranked, 'ID' ) );
-			} else {
-				// Posts saved before the count was kept: count the entries directly.
-				usort(
-					$all,
-					function ( $a, $b ) {
-						return substr_count( $b->post_content, '<!-- wp:bestofislam/entry ' ) <=> substr_count( $a->post_content, '<!-- wp:bestofislam/entry ' );
-					}
-				);
-
-				$top = array_map( 'intval', wp_list_pluck( array_slice( $all, 0, 3 ), 'ID' ) );
+	$default = array(
+		'bill-warner-political-islam-claims',
+		'second-peter',
+		'fastest-growing-religion',
+		'matthew-fulfilment-quotations-checked',
+		'dome-inscriptions',
+		'jizya',
+	);
+	foreach ( array( $slugs, $default ) as $group ) {
+		$posts = array();
+		foreach ( array_unique( $group ) as $slug ) {
+			$post = get_page_by_path( $slug, OBJECT, array( 'post' ) );
+			if ( $post && 'publish' === $post->post_status && empty( $post->post_password ) && ! boi_is_unlisted_anywhere( $post ) ) {
+				$posts[ $post->ID ] = $post;
 			}
-			set_transient( 'boi_auto_picks', $top, 12 * HOUR_IN_SECONDS );
+			if ( 3 === count( $posts ) ) {
+				break;
+			}
 		}
-
-		$posts = array_filter( array_map( 'get_post', $top ) );
+		if ( $posts ) {
+			return array_values( $posts );
+		}
 	}
+
+	return array();
+}
+
+/** Render the selected investigations with their own short introductions. */
+function boi_render_picks() {
+	$posts = boi_front_picks();
 
 	if ( empty( $posts ) ) {
 		return '';
@@ -382,12 +350,13 @@ function boi_render_picks() {
 		$n     = substr_count( $post->post_content, '<!-- wp:bestofislam/entry ' );
 
 		$items .= sprintf(
-			'<li class="boi-picks__item"><span class="boi-picks__rank">%1$s</span><div class="boi-picks__body"><p class="boi-picks__term">%2$s</p><a class="boi-picks__title" href="%3$s">%4$s</a><p class="boi-picks__meta">%5$s</p></div></li>',
+			'<li class="boi-picks__item"><span class="boi-picks__rank">%1$s</span><div class="boi-picks__body"><p class="boi-picks__term">%2$s</p><a class="boi-picks__title" href="%3$s">%4$s</a>%6$s<p class="boi-picks__meta">%5$s</p></div></li>',
 			esc_html( '0' . ( $i + 1 ) ),
 			esc_html( $term ),
 			esc_url( get_permalink( $post ) ),
 			esc_html( get_the_title( $post ) ),
-			esc_html( sprintf( /* translators: %d: entries. */ _n( '%d entry', '%d entries', $n, 'bestofislam' ), $n ) )
+			esc_html( sprintf( /* translators: %d: entries. */ _n( '%d entry', '%d entries', $n, 'bestofislam' ), $n ) ),
+			'' === trim( $post->post_excerpt ) ? '' : '<p class="boi-picks__summary">' . esc_html( wp_strip_all_tags( $post->post_excerpt ) ) . '</p>'
 		);
 	}
 
@@ -420,7 +389,7 @@ function boi_render_start_here() {
 			foreach ( $order[ $i ]['slugs'] as $slug ) {
 				$post = get_page_by_path( $slug, OBJECT, 'post' );
 
-				if ( $post && 'publish' === $post->post_status && ! boi_is_unlisted( $post ) ) {
+				if ( $post && 'publish' === $post->post_status && empty( $post->post_password ) && ! boi_is_unlisted_anywhere( $post ) ) {
 					$url   = get_permalink( $post );
 					$first = get_the_title( $post );
 					break;
@@ -716,7 +685,7 @@ function boi_hero_post() {
 
 	// The query hook cannot filter this direct lookup, so check it here: an
 	// unlisted article must not supply the front page's image.
-	return ( $post && 'publish' === $post->post_status && ! boi_is_unlisted( $post ) ) ? $post : null;
+	return ( $post && 'publish' === $post->post_status && empty( $post->post_password ) && ! boi_is_unlisted_anywhere( $post ) ) ? $post : null;
 }
 
 /**

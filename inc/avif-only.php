@@ -235,7 +235,7 @@ function boi_convert_jpeg_cron() {
 	// The hero caches image URLs for an hour; drop it so no page asks for a
 	// JPEG that was just deleted.
 	if ( $ids ) {
-		delete_transient( 'boi_hero_sets_v2' );
+		delete_transient( 'boi_hero_sets_v3' );
 	}
 
 	if ( array_diff( boi_jpeg_attachments( count( $failed ) + 1 ), $failed ) ) {

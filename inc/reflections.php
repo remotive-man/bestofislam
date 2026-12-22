@@ -32,7 +32,7 @@ function boi_flag_listicle( $post_id, $post ) {
 
 	if ( has_block( 'bestofislam/listicle', $post ) ) {
 		update_post_meta( $post_id, BOI_LISTICLE_META, '1' );
-		// Kept so the front page can pick the largest lists with one query.
+		// Keep the stored entry count available to listicle queries.
 		update_post_meta( $post_id, '_boi_entry_count', substr_count( $post->post_content, '<!-- wp:bestofislam/entry ' ) );
 		return;
 	}

@@ -628,7 +628,7 @@
 			"title": "Paul and the Law in 6 passages, from Matthew 5:17 to Galatians",
 			"excerpt": "Did Paul abolish the Law or explain it? Compare Matthew 5:17 with five passages from the letters attributed to Paul.",
 			"topic": "comparative-religion",
-			"seo_title": "Paul and the Law: 6 verses vs Matthew 5:17",
+			"seo_title": "Paul and the Law in 6 passages",
 			"category": "bible-text",
 			"tags": [
 				"paul",
@@ -4422,7 +4422,15 @@
 				],
 				[
 					"p",
-					"We count visits with Google’s tag, loaded by Google’s Site Kit plugin, and Google News loads a script on our pages. Google runs both under its own privacy policy and may set cookies for them. There is no advertising on the site. The share links are plain links, and nothing loads from those services until you click."
+					"We count visits with Google’s tag, loaded by Google’s Site Kit plugin, and Google News loads a script on our pages. Google runs both under its own privacy policy and may set cookies for them. The share links are plain links, and nothing loads from those services until you click."
+				],
+				[
+					"h",
+					"Advertising choices"
+				],
+				[
+					"html",
+					"<!-- wp:paragraph -->\n<p>If this site displays ads, Google and other advertising partners may use cookies to select and measure them. Where personalisation is enabled, the ads you see here or elsewhere may depend on earlier visits to this site and other sites. You can <a href=\"https://myadcenter.google.com/\">turn off personalised ads from Google</a>, <a href=\"https://optout.aboutads.info/\">manage choices for other participating companies</a> and read <a href=\"https://policies.google.com/technologies/partner-sites\">how Google uses information from sites that use its services</a>.</p>\n<!-- /wp:paragraph -->\n\n"
 				],
 				[
 					"h",
@@ -4434,6 +4442,36 @@
 				]
 			],
 			"previous": [
+				[
+					[
+						"p",
+						"We keep as little about you as we can."
+					],
+					[
+						"h",
+						"What is collected"
+					],
+					[
+						"p",
+						"The contact form sends your name, email address and message to the editor by email, and nothing is stored on the site. Comments store the name, email address and text you submit, as WordPress does. Voting, where it is switched on, stores a one-way hash of your address so that no one can vote twice; the hash cannot be turned back into an address."
+					],
+					[
+						"h",
+						"Analytics and outside scripts"
+					],
+					[
+						"p",
+						"We count visits with Google’s tag, loaded by Google’s Site Kit plugin, and Google News loads a script on our pages. Google runs both under its own privacy policy and may set cookies for them. There is no advertising on the site. The share links are plain links, and nothing loads from those services until you click."
+					],
+					[
+						"h",
+						"Cookies"
+					],
+					[
+						"p",
+						"One setting, your choice of light or dark appearance, is kept in your browser and never sent anywhere. WordPress sets its own cookies if you log in or comment, and Google may set its own as described above."
+					]
+				],
 				[
 					[
 						"p",
