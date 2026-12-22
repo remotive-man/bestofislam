@@ -113,12 +113,20 @@ for item in seed_items:
         errors.append('seed: "%s" publish_on %s shares a day with another article' % (item.get('slug'), when))
     scheduled_days.add(t.date())
     schedule[item.get('slug')] = t
-for slug, t in schedule.items():
+# Check unscheduled articles too. A link added today to an older post may
+# point to any article already released when this bundle goes out.
+now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+for item in seed_items:
+    slug = item.get('slug')
+    if not slug:
+        continue
+    t = max(schedule.get(slug, now), now)
     try:
         body = json.load(open(os.path.join(ROOT, 'content', slug + '.json'), encoding='utf-8')).get('content', '')
     except (OSError, ValueError):
         continue
-    for target in sorted(set(re.findall(r'href=\"/([a-z0-9-]+)/\"', body))):
+    links = re.findall(r"""\bhref=["'](?:https?://(?:www\.)?bestofislam\.org)?/([a-z0-9-]+)/?(?=["'?#])""", body, re.I)
+    for target in sorted(set(links)):
         if target in schedule and schedule[target] > t:
             errors.append('content/%s.json: links to "%s", which is scheduled after it (%s)' % (slug, target, schedule[target].date()))
 

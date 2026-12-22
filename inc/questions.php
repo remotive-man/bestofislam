@@ -74,8 +74,8 @@ function boi_question_post( $item ) {
 	static $cache = array();
 
 	if ( ! array_key_exists( $item['slug'], $cache ) ) {
-		$post                   = get_page_by_path( $item['slug'], OBJECT, 'post' );
-		$cache[ $item['slug'] ] = ( $post && 'publish' === $post->post_status && empty( $post->post_password ) && ! boi_is_unlisted( $post ) ) ? $post : null;
+		$post                   = get_page_by_path( $item['slug'], OBJECT, array( 'post' ) );
+		$cache[ $item['slug'] ] = ( $post && 'publish' === $post->post_status && empty( $post->post_password ) && ! boi_is_unlisted_anywhere( $post ) ) ? $post : null;
 	}
 
 	return $cache[ $item['slug'] ];
@@ -90,7 +90,7 @@ function boi_questions_page() {
 	$slug = boi_seed_data( 'pages' )['faq']['slug'] ?? 'frequently-asked-questions';
 	$page = get_page_by_path( $slug, OBJECT, array( 'page' ) );
 
-	return ( $page instanceof WP_Post && 'publish' === $page->post_status && empty( $page->post_password ) && ! boi_is_unlisted( $page ) ) ? $page : null;
+	return ( $page instanceof WP_Post && 'publish' === $page->post_status && empty( $page->post_password ) && ! boi_is_unlisted_anywhere( $page ) ) ? $page : null;
 }
 
 /**
