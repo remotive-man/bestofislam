@@ -152,12 +152,14 @@
   "ar": "سلمان الفارسي",
   "tr": "Salmān al-Fārisī",
   "epithet": "رضي الله عنه",
-  "def": "A Persian Companion who is said to have advised digging the trench around Medina.",
+  "def": "A Persian Companion traditionally credited with suggesting the trench around Medina.",
   "what": [
-   "Salman is reported to have come from Persia in search of the truth, passed through Christian teachers, and found the Prophet (peace be upon him) in Medina. Though once a slave, he was freed and honoured; the Prophet said, “Salman is of us, the people of the house” (al-Hakim). He proposed the trench at the battle of 627."
+   "Early accounts describe Salman’s search for a teacher, his years in slavery and his eventual freedom in Medina. When Abu al-Darda devoted his nights to prayer and his days to fasting, Salman reminded him that he owed time to his family as well. The Prophet (peace be upon him) approved his advice."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "Compare <a href=\"https://sunnah.com/bukhari:1968\">Sahih al-Bukhari 1968</a> with the story of the trench in <a href=\"https://shamela.ws/book/1733/7401\">al-Tabarani, <em>al-Muʿjam al-Kabīr</em>, vol. 6, p. 212</a>. In the latter, two groups claim Salman and the Prophet is reported to have called him a member of his household. The <a href=\"https://shamela.ws/book/96551/2309\">assessment of report 796</a> grades the chain through Kathir ibn Abd Allah weak. That judgement concerns the household saying, a different report from the advice on fasting."
+  ],
   "terms": [
    "trench-battle-of-the",
    "companions-of-the-prophet"
@@ -2158,7 +2160,9 @@
    "Born in Gaza in 150 AH/767 CE, he studied with Malik in Medina and taught in Baghdad and Egypt, where he died. His <em>al-Risāla</em> is the first systematic work on <em>uṣūl al-fiqh</em>: it sets out how the Quran, the Sunnah, consensus and analogy work together, and argues that an authentic report from the Prophet (peace be upon him) binds the believer even when it comes through a single chain."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "Al-Shafiʿi tells us when he is reporting an interpretation he heard from others. In <a href=\"https://shamela.ws/book/3328/375\"><em>Aḥkām al-Qurʾān</em>, collected by al-Bayhaqi, vol. 2, p. 60</a>, he attributes a reading of <em>ṣaghār</em> in Quran 9:29 to scholars he had heard. He then gives his own reason for finding it persuasive. The two statements let us follow an opinion from its transmission to its defence."
+  ],
   "terms": [
    "madhahib-al-khamsah-al",
    "sunnah",
@@ -2253,7 +2257,8 @@
   ],
   "misread": "",
   "sources": [
-   "Muslims believe in the virgin birth because the Quran states it (<a href=\"https://corpus.quran.com/translation.jsp?chapter=3&amp;verse=47\">3:47</a>, <a href=\"https://corpus.quran.com/translation.jsp?chapter=19&amp;verse=20\">19:20</a>), and the dispute between Christians and Jews over <a href=\"https://thebible.exposed/bible/isaiah/7/#v14\">Isaiah 7:14</a> does not touch that belief. The Septuagint’s many differences from the Hebrew show how the text of the Old Testament moved before it was fixed."
+   "Muslims believe in the virgin birth because the Quran states it (<a href=\"https://corpus.quran.com/translation.jsp?chapter=3&amp;verse=47\">3:47</a>, <a href=\"https://corpus.quran.com/translation.jsp?chapter=19&amp;verse=20\">19:20</a>), and the dispute between Christians and Jews over <a href=\"https://thebible.exposed/bible/isaiah/7/#v14\">Isaiah 7:14</a> does not touch that belief. The Septuagint’s many differences from the Hebrew show how the text of the Old Testament moved before it was fixed.",
+   "A reader comparing <a href=\"https://thebible.exposed/bible/isaiah/7/#v14\">Isaiah 7:14</a> and <a href=\"https://thebible.exposed/bible/matthew/1/#v23\">Matthew 1:23</a> has two questions to answer. What sign would King Ahaz have understood in his own time? Which wording did Matthew inherit? The <a href=\"https://bible.usccb.org/bible/isaiah/7\">Catholic bishops’ note on Isaiah, verse 14</a> explains why the Greek translation matters to the second question."
   ],
   "terms": [
    "bible",
@@ -2264,7 +2269,8 @@
   "articles": [
    "septuagint",
    "old-testament-variant-readings",
-   "prophet-like-moses-from-israel"
+   "prophet-like-moses-from-israel",
+   "matthew-fulfilment-quotations-checked"
   ],
   "aliases": [
    "LXX"

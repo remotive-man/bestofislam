@@ -1,4 +1,6 @@
-# Quality audit: open items
+# Quality audit of version 1.217.0
+
+**Historical record.** Several notes changed after this review. See the [22 December assessment](../.github/review/CONTENT-QUALITY-AUDIT.md) and [claim checks](../.github/review/CITATION-REVIEW.csv) before acting on an old entry. A change of reference still needs a check against the passage.
 
 The owner's AI content quality framework (v2.0) was applied to the whole site
 on 2026-12-18 (SSOT D85). `python3 bin/audit-quality.py` reruns the mechanical

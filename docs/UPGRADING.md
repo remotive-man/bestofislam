@@ -62,6 +62,14 @@ twice.
    on. It is off until switched on, even when an address was imported.
 4. Delete the plugin once the theme's version is working.
 
+## Upgrading to 1.226.0
+
+1. Save a database backup including redirect rules and keep the previous package. Test a copy of the site first. Keep any option that would overwrite edited articles off.
+2. Install the package on staging. Let the normal article and page sync run. Inspect edits that the sync held back, including custom privacy text and saved front-page templates. Compare the byline, scheduled dates, votes and jump links with the backup.
+3. Let Glossary version 39 finish. Confirm there are no failed writes. With Rank Math Redirections active, visit the dashboard as an administrator. Check the ten spelling pairs from version 38 and the short FAQ link. A changed or protected page needs review. Keep its original until its replacement and redirect work.
+4. Clear page caches. Check the homepage picks, questions, the tables in the population and 2 Peter articles, and an entry with a quoted heading. Review the active ad provider, consent settings, ad exclusions and privacy text on the actual site. A tag placed outside Site Kit requires separate configuration.
+5. For a rollback restore the previous package and its matching database snapshot, including Rank Math rules and sync records. Preserve edits made since the backup. Clear caches and verify the restored pages and scheduled posts.
+
 ## Upgrading to 1.225.0
 
 Back up the database and media first. Check on staging with Rank Math Redirections enabled. Allow the Glossary sync to finish version 38, then visit the dashboard as an administrator. The ten spelling pairs in `inc/data/glossary-merges.json` use 301 rules. Unchanged older copies become drafts after the corresponding rule saves. Review any older page that remains published against its destination for edits and missing fingerprints. A missing or unpublished destination prevents that merge.

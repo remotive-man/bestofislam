@@ -4,13 +4,15 @@ A child theme of Twenty Twenty-Five (1.5) for bestofislam.org, a publication of
 numbered arguments: each article states the objections to Islam in their own
 terms and answers them from the Quran, the hadith and the historical record.
 
-Version 1.225.0. Licensed GNU GPL v3 or later; the full text is in `LICENSE`. Every feature lives in the theme. The one plugin it works with is Rank Math: its Redirections module carries the theme's moved addresses as 301 rules, and without it those addresses return 404. See `docs/SSOT.md`
+Version 1.226.0. Licensed GNU GPL v3 or later; the full text is in `LICENSE`. Every feature lives in the theme. Rank Math Redirections manages the 301 rules for old addresses. An optional Site Kit filter keeps its AdSense tag off utility screens. See `docs/SSOT.md`
 for the decisions behind the design, `CHANGELOG.md` for the history,
 `docs/UPGRADING.md` for updates and `docs/CREDITS.md` for credits.
 
 The full [content review prompt](.github/ADSENSE-REMEDIATION.md) lives in the repository. The release archive omits it.
 
-Glossary version 38 combines ten spelling pairs. `inc/data/glossary-merges.json` records the old names and destinations. After the sync finishes, `boi_glossary_merge_rules()` checks the published destinations and saved fingerprints. Rank Math handles each eligible 301 before `boi_glossary_archive_merge()` moves the older copy to draft. Check the upgrade notes for exceptions. The footer links straight to the questions section. The `render_block_data` filter updates saved copies of that link.
+Glossary version 39 revises the evidence in 56 entries and retains the ten spelling pairs combined in version 38. `inc/data/glossary-merges.json` records the old names and destinations. After the sync finishes, `boi_glossary_merge_rules()` checks the published destinations and saved fingerprints. Rank Math handles each eligible 301 before `boi_glossary_archive_merge()` moves the older copy to draft. Check the upgrade notes for exceptions. The footer links straight to the questions section. The `render_block_data` filter updates saved copies of that link.
+
+The [review record](.github/review/CONTENT-QUALITY-AUDIT.md) documents the article and glossary checks, source readings and outstanding work. The release archive omits these records. The front page uses the editor’s chosen articles first. If none are available, it starts with three investigations that readers can check against the original evidence.
 
 ## What it provides
 

@@ -380,12 +380,14 @@
   "ar": "حمزة",
   "tr": "Ḥamza",
   "epithet": "رضي الله عنه",
-  "def": "The uncle and foster-brother of the Prophet (peace be upon him), called “the Lion of God”, killed at Uhud in 625 CE.",
+  "def": "Hamza ibn Abd al-Muttalib, the Prophet’s uncle and foster-brother, killed at Uhud in 625 CE.",
   "what": [
-   "Hamza accepted Islam in the second year after the Prophet’s call, after he struck Abu Jahl for insulting him, and was among the strongest of the Muslims. He fought at Badr, and was killed at Uhud by Wahshi, a slave of the Quraysh, and his body was mutilated. The Prophet is said to have wept for him, and called him “the master of the martyrs”."
+   "Hamza defended his nephew in Mecca and fought at Badr. At Uhud, Wahshi killed him with a spear. Wahshi later told two visitors how his master had offered him freedom in return for killing Hamza to avenge a relative who died at Badr."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "How could an uncle also be a brother? In <a href=\"https://sunnah.com/bukhari:5100\">Sahih al-Bukhari 5100</a> the Prophet (peace be upon him) describes Hamza’s daughter as his niece through nursing. Kinship by milk explains why he could not marry her. Wahshi’s account of the battle appears in <a href=\"https://sunnah.com/bukhari:4072\">Sahih al-Bukhari 4072</a>."
+  ],
   "terms": [
    "aggression",
    "badr"
@@ -501,12 +503,14 @@
   "type": "person",
   "ar": "",
   "tr": "",
-  "def": "A Canadian religious journalist and author whose books argue against traditional Christianity; some Muslim writers cite him.",
+  "def": "A Canadian writer and former Anglican priest who questioned the historical existence of Jesus in <em>The Pagan Christ</em>.",
   "what": [
-   "Tom Harpur wrote on Christian origins, claiming that the gospel story is a retelling of older myths. Bart Ehrman answers it in <em>Did Jesus Exist?</em> (2012). Some Muslim writers quote him, and Muslims who rely on him accept a view that the Quran does not teach: that Jesus did not exist."
+   "Harpur read the Gospel narratives as expressions of ancient religious myths. His argument raises two separate questions. How did the writers use earlier stories? What evidence is there for the person they describe? A parallel between two stories leaves the second question open."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "A Muslim reader can check the point against <a href=\"https://corpus.quran.com/translation.jsp?chapter=3&amp;verse=45\">Quran 3:45</a>. The announcement to Mary names the child Jesus, son of Mary, and gives him the title Messiah. Doubt about his very existence would undermine our own account of him. See the <a href=\"https://www.publishersweekly.com/978-0-8027-1449-7\"><em>Publishers Weekly</em> review</a> for the extent of Harpur’s argument."
+  ],
   "terms": [
    "isa",
    "injil"
@@ -763,7 +767,9 @@
    "Sahih al-Bukhari (the seventh hadith) relates that Heraclius, receiving the letter, sent for Arab traders in his territory. He asked Abu Sufyan, then still an enemy of the Prophet, about his family, his followers, his honesty and his teaching. Heraclius said that if what Abu Sufyan said was true, “he will rule the ground beneath my feet”. He did not accept Islam. The Byzantine and Armenian sources have little on this meeting."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "Who could challenge Abu Sufyan’s answers? In <a href=\"https://sunnah.com/bukhari:7\">Sahih al-Bukhari 7</a> the emperor asks the other merchants to stand behind Abu Sufyan and correct him through the interpreter if he lies. Abu Sufyan recalls his fear of returning home with a reputation as a liar. The report thus tells us why a hostile witness might still speak well of the Prophet."
+  ],
   "terms": [
    "byzantines",
    "abu-sufyan"
@@ -980,12 +986,14 @@
   "type": "person",
   "ar": "",
   "tr": "",
-  "def": "The German dictator (1889–1945), a name that comes up in polemics between Muslims and Christians; Islam judges deeds and not labels.",
+  "def": "Adolf Hitler (1889–1945), dictator of Nazi Germany. His regime and its collaborators murdered six million Jews in the Holocaust.",
   "what": [
-   "Arguments about whether Hitler was a Christian, or about his relations with the Church, are a Christian-Muslim polemical topic, and not a matter of Islamic teaching. His regime murdered six million Jews and millions of others, an act the Quran condemns: “if any one slew a person - unless it be for murder or for spreading mischief in the land - it would be as if he slew the whole people” (<a href=\"https://corpus.quran.com/translation.jsp?chapter=5&amp;verse=32\">5:32</a>)."
+   "Arguments about Hitler’s religious identity sometimes take the place of a harder historical question. Who organised the persecution, who carried it out and who helped? The <a href=\"https://encyclopedia.ushmm.org/content/en/article/introduction-to-the-holocaust\">United States Holocaust Memorial Museum</a> describes the roles of the Nazi state, its allies and its collaborators. The regime also persecuted and murdered millions of other people."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "For the moral question, read the whole of <a href=\"https://corpus.quran.com/translation.jsp?chapter=5&amp;verse=32\">Quran 5:32</a>. It names the Children of Israel as the recipients of the ordinance. After the warning about taking a life unlawfully comes the other half of the comparison. Saving one life is likened to saving all humanity."
+  ],
   "terms": [
    "genocide",
    "antisemitism"
@@ -1289,18 +1297,22 @@
   "type": "group",
   "ar": "回族",
   "tr": "Huízú",
-  "def": "A Chinese people who are Muslim and make up about half of China’s Muslims.",
+  "def": "A predominantly Muslim ethnic group in China. The 2020 census counted 11.4 million Hui.",
   "what": [
-   "The Hui, who number over ten million, are Chinese in language and culture and Muslim in religion, and live in every province, most densely in Ningxia and Gansu. They descend from Arab and Persian traders and from Chinese converts. The Great Mosque of Xi’an, in a Chinese temple style, is one of the oldest, from the eighth century."
+   "Hui communities live across China, with large populations in Ningxia and Gansu. The courtyards and pavilions of the Great Mosque of Xi’an show how local building traditions shaped a Chinese Muslim place of worship."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "What does the figure of 11.4 million measure? <a href=\"https://www.pewresearch.org/wp-content/uploads/sites/20/2023/08/PF_2023.08.30_religion-china_REPORT.pdf#page=83\">The census figure reported by Pew Research Center</a> counts people by ethnicity. When a <a href=\"https://www.pewresearch.org/religion/2023/08/30/islam/\">separate survey in 2017 and 2018</a> asked Hui adults their religion, 7% did not identify as Muslim. The survey covered adults and the census included children."
+  ],
   "terms": [
    "china",
    "du-wenxiu",
    "kubrawiyya"
   ],
-  "articles": [],
+  "articles": [
+   "islam-in-china"
+  ],
   "aliases": [
    "Hui People",
    "Dungan"
@@ -1422,18 +1434,21 @@
   "type": "person",
   "ar": "حنين بن إسحاق",
   "tr": "Ḥunayn ibn Isḥāq",
-  "def": "A Nestorian Christian physician (809–873) who led the translation of Greek works into Arabic for the Abbasid court.",
+  "def": "A Christian physician and translator who worked in Greek, Syriac and Arabic in ninth-century Baghdad.",
   "what": [
-   "Hunayn ibn Ishaq of al-Hira studied medicine in Baghdad and learned Greek. He and his school translated many of the works of Galen and Hippocrates, Plato and Aristotle, and the Greek Old Testament, and he wrote on eye diseases. He is called “the sheikh of the translators”. He was a Christian working for Muslim caliphs."
+   "Hunayn ibn Ishaq of al-Hira studied medicine in Baghdad. He and his colleagues translated Greek medical works, including those of Galen, for readers who used Syriac and Arabic. Some of the readers who commissioned translations were physicians themselves."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "One letter travelled through two generations of translators. Hunayn wrote it in Syriac to the physician Salmawayh ibn Bunan. We can read it today because Hunayn’s nephew translated it into Arabic. The <a href=\"https://www.cambridge.org/core/journals/arabic-sciences-and-philosophy/article/abs/hunayn-ibn-ishaqs-conception-of-his-reading-public-according-to-a-previously-unpublished-letter/7CDF2EF3DD054ED684D50294B838669C\">edition of the letter</a> identifies the patron, the original language and the form in which the text survives."
+  ],
   "terms": [
    "abbasid-caliphate",
    "ahl-al-kitab"
   ],
   "articles": [
-   "scholars-who-shaped-islamic-study"
+   "scholars-who-shaped-islamic-study",
+   "seven-libraries"
   ],
   "aliases": [
    "Hunain"

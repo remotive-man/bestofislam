@@ -53,7 +53,7 @@ function test_map() {
 		foreach ( $names as $name ) {
 			$name = trim( (string) $name );
 			$low  = mb_strtolower( $name );
-			if ( strlen( $name ) < 4 || in_array( $low, $stop, true ) || isset( $seen[ $low ] ) ) {
+			if ( ( strlen( $name ) < 4 && 'urf' !== $low ) || in_array( $low, $stop, true ) || isset( $seen[ $low ] ) ) {
 				continue;
 			}
 			$seen[ $low ] = true;
@@ -107,8 +107,7 @@ function boi_gl_apply_old( $content, $items, $budget ) {
 			if ( isset( $used[ $item['id'] ] ) || isset( $found_ids[ $item['id'] ] ) || ( $budget < 1 && empty( $item['always'] ) ) ) {
 				continue;
 			}
-			$needle = boi_gl_needle( $item['phrase'] );
-			$mm = boi_gl_first_match( boi_gl_rx( $needle ), $tok, ! empty( $item['name'] ) );
+			$mm = boi_gl_first_match( $item['pattern'], $tok, ! empty( $item['name'] ) );
 			if ( $mm ) {
 				list( $start, $end ) = $mm;
 				foreach ( $found as $f ) {
@@ -143,6 +142,12 @@ function boi_gl_apply_old( $content, $items, $budget ) {
 }
 
 $map   = test_map();
+// Cache just the regex. The reference loop still tries every eligible phrase
+// on every text token, independently of the production candidate selection.
+$reference = $map;
+foreach ( $reference as $key => $item ) {
+	$reference[ $key ]['pattern'] = boi_gl_rx( boi_gl_needle( $item['phrase'] ) );
+}
 $files = glob( BOI_DIR . '/content/*.json' );
 sort( $files );
 if ( isset( $argv[1] ) ) {
@@ -168,7 +173,7 @@ $t_new = 0.0;
 foreach ( array( 12, 0, 100 ) as $budget ) {
 	foreach ( $bodies as $name => $body ) {
 		$t      = microtime( true );
-		$old    = boi_gl_apply_old( $body, $map, $budget );
+		$old    = boi_gl_apply_old( $body, $reference, $budget );
 		$t_old += microtime( true ) - $t;
 
 		$t        = microtime( true );
@@ -189,6 +194,10 @@ foreach ( array( 12, 0, 100 ) as $budget ) {
 // though both loops agree. Each: text, then the marked-up form expected,
 // where [phrase→slug] is a link and {} is the epithet after it.
 $cases = array(
+	'We trust him.'                                         => 'We trust him.',
+	'The custom changed with local customs.'                => 'The custom changed with local customs.',
+	'The jurists called it ʿUrf.'                           => 'The jurists called it [ʿUrf→custom].',
+	'The jurists called it Urf.'                            => 'The jurists called it [Urf→custom].',
 	'Joseph Smith and David Wood and Raymond Ibrahim spoke.' => 'Joseph Smith and David Wood and Raymond Ibrahim spoke.',
 	'Edward Isma&#8217;il spoke.'                            => 'Edward Isma&#8217;il spoke.',
 	'Isma&#8217;il al Faruqi wrote it.'                      => '[Isma&#8217;il al Faruqi→ismail-raji-al-faruqi] wrote it.',
@@ -239,7 +248,7 @@ foreach ( $cases as $in => $want ) {
 
 $n = count( $bodies ) * 3;
 printf( "%d runs over %d bodies, %d map phrases, %d links added\n", $n, count( $bodies ), count( $map ), $links );
-printf( "old: %.1f ms total, %.2f ms per body\n", $t_old * 1000, $t_old * 1000 / $n );
+printf( "reference (cached patterns): %.1f ms total, %.2f ms per body\n", $t_old * 1000, $t_old * 1000 / $n );
 printf( "new: %.1f ms total, %.2f ms per body\n", $t_new * 1000, $t_new * 1000 / $n );
 echo $fail ? "FAIL: $fail differ\n" : "OK: identical output, " . count( $cases ) . " fixed cases\n";
 exit( $fail ? 1 : 0 );

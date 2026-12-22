@@ -51,9 +51,9 @@ Leave them as they are. These decisions set no rule for other articles.
 - **Open with the allegation.** Paragraph 1 states the claim being answered,
   cleanly and fairly. For an explanatory article with no opponent, open with the
   question and what is at stake.
-- **Purpose line in paragraph 2 or 3**, once: "This article aims to provide
-  context to [...], insha'Allah." The method is stated there and then enacted,
-  never re-explained.
+- **Show the method in the opening.** Identify the text, date, figure or
+  comparison that lets a reader test the claim. Keep the editorial *we* and
+  *insha'Allah* where they belong. Avoid a stock statement of intent.
 - **Scare-quotes on contested terms.** A term from the opponent's vocabulary that
   we dispute ("contradiction", "borrowed", "former Muslim", "error") goes in
   quotation marks at its first appearance, and either the article refutes it or
@@ -83,7 +83,7 @@ Leave them as they are. These decisions set no rule for other articles.
 - Banned phrases and transitions: "in order to", "it is worth noting", "it is
   important to note", "in other words", "that said", "furthermore", "moreover",
   "additionally", "in conclusion", "in summary", "overall", "straightforward",
-  any announcement of what the article will do beyond the one purpose line.
+  repeated announcements of what the article will do.
 - No padding triads or anaphoric runs. A set of three stays when each item is a
   distinct citation, name or category; quotations and the names of God are never
   trimmed.
@@ -128,7 +128,7 @@ Hadith, Quran and lexicon links (owner's request, 2026-11-30): in the Notes, a h
 
 The owner set this on 2026-11-23: the Excerpt and the Abstract are different texts with different readers.
 
-- **Excerpt** (the post excerpt, `excerpt` in `inc/data/seed.json`): for a general audience, at most 150 characters, ending in a mild call to action such as "Read on." It shows under the title, in cards and in search results.
+- **Excerpt** (the post excerpt, `excerpt` in `inc/data/seed.json`): for a general audience, at most 150 characters, ending in a mild invitation specific to this article. Name the question, document or comparison the reader will find. Check the closing sentence against other cards with `bin/check-voice.py`. It shows under the title, in cards and in search results.
 - **Abstract** (`inc/data/abstracts.json`, the box at the top of the article and the schema `abstract`): the overall summary of the article, academic in register. It states the claim answered, the method and the points examined, and the verdict, in 55 to 110 words, with no call to action.
 
 Never copy one into the other. `tests/abstract-test.php` checks both limits.

@@ -651,7 +651,9 @@
    "Born in Kufa, he was a silk merchant and a jurist known for his use of reason, analogy and the practice of choosing the more equitable ruling (<em>istiḥsān</em>). He declined to serve as a judge under the Abbasids, and is reported to have died in prison in Baghdad. His students Abu Yusuf and al-Shaybani wrote down his teaching."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "Suppose a judge finds a witness statement in his own register and has no memory of hearing it. May he rely on the record? In <a href=\"https://shamela.ws/book/96606/150\">Abu Yusuf’s <em>Ikhtilāf Abī Ḥanīfa wa-Ibn Abī Laylā</em>, p. 158</a>, Abu Hanifa says he should refrain. Ibn Abi Layla allows it. Abu Yusuf, the pupil of Abu Hanifa, follows Ibn Abi Layla here. Even in a book by his pupil we have to ask whose judgement we are reading."
+  ],
   "terms": [
    "fiqh",
    "ijma",
@@ -756,12 +758,14 @@
   "ar": "أبو سفيان",
   "tr": "Abū Sufyān",
   "epithet": "رضي الله عنه",
-  "def": "A leader of Quraysh who fought the Muslims for years, then accepted Islam at the conquest of Mecca.",
+  "def": "A leader of Quraysh who fought the Muslims and accepted Islam at the conquest of Mecca.",
   "what": [
-   "Abu Sufyan ibn Harb led the Meccan forces at Uhud and the Trench. When the Muslim army came to Mecca in 630 CE the Prophet (peace be upon him) announced that whoever enters the house of Abu Sufyan is safe. His son Muawiya later founded the Umayyad dynasty."
+   "Abu Sufyan ibn Harb led the Meccans at Uhud. Years later, when the Muslims entered Mecca in 630 CE, the Prophet (peace be upon him) declared that anyone who entered Abu Sufyan’s house would be safe. His son Muawiya later founded the Umayyad dynasty."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "Where did the Meccans go? Abu Hurayra recalls people making for Abu Sufyan’s house and others shutting their own doors. His account also records what the Ansar feared when they heard the announcement. Would the Prophet now stay among his own people? Read <a href=\"https://sunnah.com/muslim:1780a\">Sahih Muslim 1780a</a>."
+  ],
   "terms": [
    "quraysh",
    "mecca",
@@ -952,12 +956,14 @@
   "type": "group",
   "ar": "",
   "tr": "",
-  "def": "An early Christian view that Jesus became God’s Son by adoption.",
+  "def": "An early Christian view that Jesus became God’s Son by adoption. Accounts differ over when that change took place.",
   "what": [
-   "Adoptionism, or dynamic monarchianism, held that Jesus was a man chosen and adopted by God because of his obedience. Church councils rejected it. The Quran differs from both this view and the Trinitarian one: it does not say God adopted Jesus, and it says that “it is not for God to take a son” (<a href=\"https://corpus.quran.com/translation.jsp?chapter=19&amp;verse=35\">19:35</a>)."
+   "The <a href=\"https://www.newadvent.org/fathers/050107.htm\"><em>Refutation of All Heresies</em>, book 7, chapter 23</a> describes the teaching attributed to Theodotus. In that account Christ descended upon Jesus at his baptism in the Jordan. The writer was arguing against Theodotus. We are reading an opponent’s description of his teaching."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "In <a href=\"https://www.newadvent.org/fathers/250105.htm\"><em>Church History</em>, book 5, chapter 28</a>, Eusebius preserves an account of Bishop Victor excluding Theodotus from communion. What separates this dispute from the Islamic teaching about Jesus? <a href=\"https://corpus.quran.com/translation.jsp?chapter=19&amp;verse=35\">Quran 19:35</a> rejects the idea of God taking a son. The question of when Jesus acquired that status never arises."
+  ],
   "terms": [
    "isa",
    "injil",
@@ -1517,7 +1523,9 @@
    "<em>al-</em> assimilates before certain letters, called “sun letters”, so it is written <em>al-Rahman</em> but pronounced <em>ar-Rahman</em>, and <em>ash-Shams</em> for “the sun”. Writers choose either form, so al-Tabari and at-Tabari are one man, and al-Ghazali and Ghazali are the same. This glossary uses the written form."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "Try saying <em>al-qamar</em> (“the moon”) followed by <em>ash-shams</em> (“the sun”). You hear the <em>l</em> in the first word. In the second, the <em>sh</em> sounds twice as long. <a href=\"https://shamela.ws/book/1271/186\">Makki ibn Abi Talib, <em>al-Kashf</em>, vol. 1, p. 141</a>, lists the fourteen letters that absorb the sound of the <em>l</em>."
+  ],
   "terms": [
    "arabic"
   ],
@@ -1611,7 +1619,9 @@
    "Born in Tus, al-Ghazali taught at the Nizamiyya college in Baghdad, left his post after a spiritual crisis and spent years in retreat. His <em>Iḥyāʾ ʿulūm al-dīn</em> (“Revival of the Religious Sciences”) joins law, theology and Sufism, and his <em>Tahāfut al-falāsifa</em> (“Incoherence of the Philosophers”) criticised Muslim followers of Aristotle. He is called <em>Ḥujjat al-Islām</em>, “the proof of Islam”."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "Watch a flame touch a piece of cotton. The cotton blackens and turns to ash. In <a href=\"https://shamela.ws/book/11055/146\"><em>The Incoherence of the Philosophers</em>, p. 238</a>, al-Ghazali asks what we have actually seen. We saw the cotton burn on contact with the flame. What further evidence would establish that the fire alone caused the change? He attributes the burning to God."
+  ],
   "terms": [
    "sufism",
    "ashari",
@@ -1634,12 +1644,14 @@
   "type": "person",
   "ar": "الحلاج",
   "tr": "al-Ḥallāj",
-  "def": "A Sufi of Baghdad (c. 858–922 CE), executed for saying “I am the Truth”, whom some Muslims honour as a martyr and others as a heretic.",
+  "def": "A Sufi from Fars who taught in Baghdad and was executed there in 922 CE. His best-known saying is <em>anā al-ḥaqq</em>, “I am the Truth”.",
   "what": [
-   "Husayn ibn Mansur al-Hallaj travelled widely and taught in Baghdad. His saying <em>anā al-ḥaqq</em>, “I am the Truth” (God being al-Ḥaqq), was taken by his accusers as a claim to divinity, and he was tried and executed in 922 CE. Many Sufis understood the saying as describing a state in which the self is annihilated in God, and not as a claim to be God."
+   "Al-Ḥaqq is one of the names of God. Some heard in the words of Husayn ibn Mansur al-Hallaj a claim to divinity. Others read them as the words of a man who had lost all awareness of himself in worship. The dispute over what he meant continued long after his death."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "What brought him to trial? <a href=\"https://www.iranicaonline.org/articles/hallaj/\"><em>Encyclopaedia Iranica</em></a> describes conflicting accounts. One turns on a text about worship at home for those unable to travel to Mecca. A later account makes his famous saying the reason for the death sentence. The evidence for the sentence is clearer than the evidence for any single explanation of it."
+  ],
   "terms": [
    "sufism",
    "haqq"
@@ -2101,12 +2113,14 @@
   "type": "person",
   "ar": "آمنة",
   "tr": "Āmina",
-  "def": "The mother of the Prophet (peace be upon him), who died about 577 CE, when he was six.",
+  "def": "Aminah bint Wahb, the mother of the Prophet Muhammad (peace be upon him).",
   "what": [
-   "Aminah bint Wahb married Abdullah ibn Abdul Muttalib. After his early death she raised Muhammad with help from a wet-nurse of the Banu Sa’d, Halima, and died on the road from a visit to Medina at Abwa when he was about six. He was then cared for by his grandfather and then his uncle."
+   "Abdullah ibn Abdul Muttalib, Aminah’s husband, died early in their marriage. Muhammad spent part of his childhood with Halima of the Banu Saʿd. He was about six when Aminah died at al-Abwa on the way back from Medina. His grandfather then took care of him."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "The <a href=\"https://islamansiklopedisi.org.tr/amine\">TDV biography of Aminah</a> gives two possible years for her death, 575 and 577 CE. A report from Abu Hurayra preserves a different detail. When the Prophet visited his mother’s grave, he wept, and the people around him wept too. See <a href=\"https://sunnah.com/muslim:976b\">Sahih Muslim 976b</a>."
+  ],
   "terms": [
    "abdul-muttalib",
    "abdullah-ibn-abd-al-muttalib",
@@ -2883,14 +2897,17 @@
   "type": "person",
   "ar": "",
   "tr": "",
-  "def": "A Palestinian political leader (d. 2004); an entry in the source index, not a religious authority.",
+  "def": "Yasser Arafat (1929–2004), chairman of the Palestine Liberation Organization and later president of the Palestinian Authority.",
   "what": [
-   "Yasser Arafat led the Palestine Liberation Organization and later the Palestinian Authority. He is a political figure, and what he said carries no religious authority. Islamic teaching on honesty is clear: the Prophet (peace be upon him) said that the signs of a hypocrite are three, including that when he speaks he lies (<a href=\"https://sunnah.com/bukhari:33\">Sahih al-Bukhari 33</a>)."
+   "In September 1993 Arafat and the Israeli prime minister, Yitzhak Rabin, exchanged letters. Arafat recognised Israel’s right to exist in peace and security. Rabin recognised the PLO as the representative of the Palestinian people."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "The <a href=\"https://www.un.org/unispal/en/history2/origins-and-evolution-of-the-palestine-problem/part-v-1989-2000\">United Nations account of the exchange</a> identifies the office in which each man acted. Arafat signed as chairman of the PLO Executive Committee. His letter commits the organisation to a political position. It carries no authority to decide a question of Muslim belief."
+  ],
   "terms": [
-   "kafir"
+   "jerusalem",
+   "arabs"
   ],
   "articles": [],
   "aliases": []
@@ -3156,12 +3173,14 @@
   "type": "person",
   "ar": "الأشعري",
   "tr": "al-Ashʿarī",
-  "def": "Abu al-Hasan al-Ash’ari (d. 935 CE), founder of the school of theology that most Sunnis follow.",
+  "def": "Abu al-Hasan al-Ashʿari, the theologian after whom the Ashʿari school takes its name. He died in 935 or 936 CE.",
   "what": [
-   "Al-Ash’ari lived in Basra and Baghdad. He was first a Mu’tazili and then left the school, and set out to defend the traditional creed with the method of reasoned argument. His followers are the Ash’aris, one of the two main Sunni theological schools with the Maturidis."
+   "Al-Ashʿari studied theology in Basra under the Muʿtazili scholar Abu Ali al-Jubbaʾi. He also heard hadith from Sunni teachers. When he broke with the Muʿtazila, he continued to use reasoned argument to defend Sunni teachings."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "The <a href=\"https://islamansiklopedisi.org.tr/esari-ebul-hasan\">TDV account of his education</a> names his teachers in both disciplines. It also distinguishes the public announcement in Basra from the later stories told to explain why he changed his mind."
+  ],
   "terms": [
    "aqeeda",
    "divine-attributes"
@@ -5477,7 +5496,9 @@
    "Born in Baghdad in 164 AH/780 CE, he travelled widely for hadith and compiled <em>al-Musnad</em>, arranged by the Companion who narrated each report. Under the caliphs al-Maʾmun and al-Muʿtasim the state required scholars to profess that the Quran was created; Ahmad refused, was imprisoned and flogged, and his stand became the model of a scholar who will not bend revelation to power."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "The <em>Musnad</em> preserves a report giving a count of the prophets. On <a href=\"https://shamela.ws/book/25794/18469\">vol. 36, p. 619</a> the figure appears in the text and the editors grade the chain very weak in footnote 2. The distinction matters whenever someone says that a report is “in Ahmad”. That locates the report. Its chain still needs examination."
+  ],
   "terms": [
    "musnad-al",
    "madhahib-al-khamsah-al",

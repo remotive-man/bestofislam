@@ -705,12 +705,14 @@
   "type": "person",
   "ar": "امرؤ القيس",
   "tr": "Imruʾ al-Qays",
-  "def": "A prince of the Kinda tribe in the sixth century, usually reckoned the greatest of the pre-Islamic poets.",
+  "def": "A sixth-century poet of Kinda whose ode opens the collection known as the <em>Muʿallaqāt</em> in al-Zawzani’s commentary.",
   "what": [
-   "His ode, one of the Mu‘allaqat, begins with the famous lines about stopping to weep at an abandoned camp, and it is a model of Arabic poetry before the Quran. The Quran came to a people proud of their eloquence, and challenged them to produce a surah like it (<a href=\"https://corpus.quran.com/translation.jsp?chapter=2&amp;verse=23\">2:23</a>). It is the reason that the Arabic poetry of the age is studied closely in Quranic interpretation."
+   "The poet asks his companions to stop while he weeps over the memory of a beloved and a deserted campsite. The opening word, <em>qifā</em>, is a command addressed to two people. How many companions does the poet have with him?"
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "In the <a href=\"https://shamela.ws/book/11253/46\">opening of his commentary, p. 35</a>, al-Zawzani gives two readings. The poet may be speaking to two companions. He may also be using a familiar dual form to address one. The example shows why readers study early poetry when asking what Arabic usage allowed in the age of the Quran. Compare the challenge to produce a surah in <a href=\"https://corpus.quran.com/translation.jsp?chapter=2&amp;verse=23\">Quran 2:23</a>."
+  ],
   "terms": [
    "arabic",
    "jahiliyya",
@@ -2481,7 +2483,9 @@
    "His name comes from his father, superintendent (<em>qayyim</em>) of the Jawziyya school in Damascus. <em>Zād al-Maʿād</em> studies the life and practice of the Prophet (peace be upon him) as guidance for law and conduct. His <em>Hidāyat al-ḥayārā fī ajwibat al-Yahūd wa al-Naṣārā</em> answers Jewish and Christian objections to Islam and sets out the passages of their scriptures that Muslims read as foretelling the Prophet."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "Ibn al-Qayyim moves from the timing of the evening meal to the words said over it. In <a href=\"https://shamela.ws/book/21713/523\"><em>Zād al-Maʿād</em>, vol. 2, p. 48</a> he describes the Prophet’s practice of breaking the fast promptly. On <a href=\"https://shamela.ws/book/21713/524\">p. 49</a> he gives a prayer often associated with the meal and questions the evidence for that wording. Quoting the prayer without his comment would leave out his judgement."
+  ],
   "terms": [
    "sunnah",
    "christians",
@@ -2506,13 +2510,15 @@
   "type": "person",
   "ar": "ابن خلدون",
   "tr": "Ibn Khaldūn",
-  "def": "Abd al-Rahman ibn Khaldun (d. 808 AH/1406 CE), historian and judge whose Muqaddima founded the study of society and the critique of historical reports.",
+  "def": "Abd al-Rahman ibn Khaldun (1332–1406 CE), a North African historian and judge who examined how societies form and how historians test reports.",
   "what": [
    "Born in Tunis in 732 AH/1332 CE, he served rulers across North Africa and Andalusia and died a Maliki judge in Cairo. The <em>Muqaddima</em>, the introduction to his history <em>Kitāb al-ʿIbar</em>, explains the rise and fall of states through group solidarity (<em>ʿaṣabiyya</em>).",
    "He faults historians who repeat a report without asking whether it could have happened, and tests reports against what is known of human society."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "How much ground would an army of 600,000 men occupy? In the <a href=\"https://shamela.ws/book/12320/12\"><em>Muqaddima</em>, vol. 1, p. 14</a>, Ibn Khaldun asks how such a force could line up for battle and how far a commander could see along the ranks. A number copied from an earlier historian has to fit the terrain."
+  ],
   "terms": [
    "sira",
    "caliph",
@@ -2540,7 +2546,9 @@
    "Born near Nablus in 541 AH/1147 CE, he moved to Damascus as a boy. <em>al-Mughnī</em>, his great work of law, sets out the Hanbali position on each question beside the views of the other schools and of the Companions, with the evidence for each, so that it is read across all the schools as a work of comparative law."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "Consider a traveller crossing the <em>miqat</em>, the boundary for entering the state of pilgrimage. In <a href=\"https://shamela.ws/book/6910/2214\"><em>al-Mughnī</em>, vol. 5, p. 72</a>, Ibn Qudama separates those who enter repeatedly on business from the case he is about to examine. He then records a disagreement among Shafiʿi jurists themselves. A table giving one answer for each school would miss that disagreement."
+  ],
   "terms": [
    "fiqh",
    "madhahib-al-khamsah-al",

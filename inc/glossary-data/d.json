@@ -328,12 +328,14 @@
   "type": "topic",
   "ar": "",
   "tr": "",
-  "def": "Muslims and Christians have debated their beliefs since the early centuries, sometimes in the courts of the caliphs.",
+  "def": "Public or written exchanges in which Muslims and Christians put questions to one another about their beliefs.",
   "what": [
-   "A famous example is the discussion between the Nestorian patriarch Timothy I and the caliph al-Mahdi in Baghdad in about 781 CE, which was conducted with courtesy on both sides. John of Damascus and Theodore Abu Qurra wrote in the same period. In modern times the South African teacher Ahmad Deedat took part in many public debates, including that with the American preacher Jimmy Swaggart in 1986."
+   "In late eighth-century Baghdad, Timothy I, patriarch of the Church of the East, discussed Christianity with the Abbasid caliph al-Mahdi. The account comes to us through Timothy. A reader of the exchange hears the caliph’s questions as the patriarch chose to record them."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "Near the end of <a href=\"https://www.tertullian.org/fathers/timothy_i_apology_01_text.htm\">Alphonse Mingana’s translation, pp. 89–90</a>, a pearl stands for the true faith. Both speakers can use the same image while each believes he has found the pearl. Agreement on a metaphor can leave the question debated between them quite open."
+  ],
   "terms": [
    "apologetics",
    "deedat-ahmad",
@@ -393,12 +395,14 @@
   "type": "person",
   "ar": "",
   "tr": "",
-  "def": "A South African teacher of Indian origin (1918–2005) known for debates and writings on Muslim-Christian questions.",
+  "def": "An Indian-born South African teacher (1918–2005) known for his public debates on Islam and Christianity.",
   "what": [
-   "Ahmad Deedat founded the Islamic Propagation Centre International in Durban and wrote short books such as <em>Christ in Islam</em> and <em>Crucifixion or Cruci-fiction?</em>. He received the King Faisal International Prize in 1986. Some Muslims admire his work and others criticise its confrontational tone."
+   "Ahmad Deedat founded and chaired the Islamic Propagation Centre International in Durban. His short books included <em>Christ in Islam</em> and <em>Crucifixion or Cruci-fiction?</em> He reached audiences abroad through recordings of his lectures and debates. He received the King Faisal Prize in 1986."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "The <a href=\"https://kingfaisalprize.org/mr-ahmad-husein-deedat/\">King Faisal Prize citation</a> gives the award category as Service to Islam. Alongside the debates it singles out his work training other speakers at the As-Salam Centre. The citation also gives readers access to his acceptance speech."
+  ],
   "terms": [
    "debates",
    "apologetics",
@@ -1123,12 +1127,14 @@
   "type": "person",
   "ar": "",
   "tr": "",
-  "def": "A Hui Muslim leader (1823–1872) who led the Panthay rebellion against the Qing in Yunnan, and ruled from Dali as “Sultan Sulayman”.",
+  "def": "The Hui leader who governed from Dali in Yunnan during the Panthay rebellion against the Qing.",
   "what": [
-   "Du Wenxiu led a rising of Hui Muslims in Yunnan from 1856, after years of massacres and persecution, set up a state at Dali, and took the title Sulayman. The Qing army took Dali in 1872, and he was executed."
+   "Du Wenxiu took the title Sultan Sulayman and established a court at Dali. He sought support among the different peoples of Yunnan. The name “Panthay” describes the rebellion in many English accounts, while Chinese sources name its leader Du Wenxiu."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "When did the rebellion end? Du’s rule at Dali ended in late 1872. David Atwill’s <a href=\"https://penguinrandomhousehighereducation.com/book/?isbn=9781804290545\">history of the wider rebellion</a> covers 1856 to 1873. The final year in that title refers to the conflict."
+  ],
   "terms": [
    "china",
    "hui"

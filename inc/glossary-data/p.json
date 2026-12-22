@@ -235,12 +235,14 @@
   "type": "topic",
   "ar": "فلسفة",
   "tr": "falsafa",
-  "def": "Muslim thinkers translated and developed Greek philosophy and science, and Islamic thought has a long tradition of reasoned enquiry.",
+  "def": "The study of questions about knowledge, reasoning and existence. Muslim writers used the Arabic word <em>falsafa</em> for a tradition shaped by Greek philosophy.",
   "what": [
-   "In ninth-century Baghdad the House of Wisdom supported translation of Greek works into Arabic. Philosophers such as al-Kindi, al-Farabi and Ibn Sina (Avicenna) wrote on logic, metaphysics and medicine, and Ibn Rushd (Averroes) commented on Aristotle, which fed the European universities. Others, such as al-Ghazali, criticised some philosophical claims."
+   "In ninth-century Baghdad patrons commissioned Arabic translations of works on philosophy and science. Al-Kindi wrote for readers who wanted to know what use a Muslim could make of Greek thought. Later thinkers such as Ibn Sina and al-Ghazali disagreed over which conclusions reason could establish."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "Who translated the books? The <a href=\"https://plato.stanford.edu/entries/al-kindi/\"><em>Stanford Encyclopedia of Philosophy</em> entry on al-Kindi</a> distinguishes his circle from the group led by Hunayn ibn Ishaq. Al-Kindi seems to have introduced patrons to translators, many of whom were Syrian Christians. The name of a scholar associated with a translation can therefore tell us who arranged the work as well as who did it."
+  ],
   "terms": [
    "reason-and-faith",
    "al-ghazali",

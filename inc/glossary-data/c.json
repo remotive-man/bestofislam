@@ -32,7 +32,9 @@
    "Prince Leone Caetani learned several Eastern languages and between 1905 and 1926 published ten volumes of the <em>Annali</em>, a year-by-year record of early Islamic history from the Arabic sources. He is an example of a European scholar who relied on the Muslim sources and treated them critically."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "What period can a reader look up in the <em>Annali</em>? The <a href=\"https://islamansiklopedisi.org.tr/caetani-leone\">TDV bibliography, item 4</a>, says the ten published volumes begin with the Prophet’s life and reach 40 AH. The proposed twenty-five volumes would have covered a much longer period. Caetani’s collaborators gathered and translated material under each year of the Hijra."
+  ],
   "terms": [
    "sira",
    "hadith"
@@ -57,12 +59,14 @@
   "type": "group",
   "ar": "",
   "tr": "",
-  "def": "An American Muslim civil rights and advocacy organisation founded in 1994.",
+  "def": "The Council on American-Islamic Relations, a US Muslim civil rights and advocacy organisation founded in 1994.",
   "what": [
-   "The Council on American-Islamic Relations works on civil rights, media representation and public education on Islam in the United States. It has been praised by some for this work and criticised by others for some of its positions and associations. It is an advocacy group, and it has no religious authority."
+   "CAIR responds to complaints of discrimination and works with journalists, legislators and the public. Its national headquarters are in Washington, DC."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "CAIR lists lobbying, education and media relations among its activities in <a href=\"https://www.cair.com/about_cair/cair-at-a-glance/\">its own account of its work</a>. When a news report quotes a CAIR spokesperson, the statement gives the organisation’s position. A claim about what Islamic law requires needs its own evidence."
+  ],
   "terms": [
    "ummah"
   ],
@@ -197,12 +201,14 @@
   "type": "group",
   "ar": "",
   "tr": "",
-  "def": "A Muslim minority of Cambodia and Vietnam, mostly Shafi’i Sunnis, who suffered greatly under the Khmer Rouge.",
+  "def": "A people of mainland Southeast Asia with Muslim communities in Cambodia and Vietnam.",
   "what": [
-   "The Cham are descendants of the people of the old kingdom of Champa, and became Muslim over several centuries. Before 1975 there were roughly 150,000 to 200,000 in Cambodia, and under the Khmer Rouge, who banned their religion and language, a large share were killed or died. Some live in Vietnam, and others have settled in Malaysia."
+   "The Cham trace their history to Champa on the coast of present-day Vietnam. In Cambodia the Khmer Rouge singled out the Cham for persecution. The experience of the Cambodian community is the subject of a specific finding in the record of the genocide trials."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "The <a href=\"https://www.ushmm.org/genocide-prevention/countries/cambodia/smashing-internal-enemies\">US Holocaust Memorial Museum</a> describes the targeting of minorities. The Cambodian tribunal’s <a href=\"https://www.eccc.gov.kh/sites/default/files/documents/courtdoc/%5Bdate-in-tz%5D/ECCC%27s%20Court%20Report%202018-2022%20-%20Finalized%20English%20Version.pdf#page=2\">2018–2022 court report, p. 2</a> distinguishes two stages in Case 002/02. In 2018 the Trial Chamber convicted Nuon Chea of genocide against the Cham. He died before his appeal could be decided. The court explains why the trial judgement stands without a final determination of his guilt on appeal."
+  ],
   "terms": [
    "ummah"
   ],
@@ -215,12 +221,14 @@
   "type": "law",
   "ar": "شطرنج",
   "tr": "Shaṭranj",
-  "def": "A board game played in the Muslim world from early times; the Shafiʿi school holds it disliked, and Malik and Ahmad held it forbidden.",
+  "def": "A board game over which Muslim jurists disagreed. The question was whether a report about backgammon also applied to chess.",
   "what": [
-   "Sahih Muslim has a report from Buraydah that whoever plays <em>nardashīr</em> (backgammon) is as one who dyes his hand with swine’s flesh and blood. The word in this hadith refers to backgammon, a dice game. Chess was played in the Muslim world from the seventh century on. Al-Nawawi, on this hadith, records that his Shafiʿi school holds chess disliked and lawful, a view reported from a group of the Followers, and that Malik and Ahmad held it forbidden by analogy with backgammon (<em>Sharḥ Ṣaḥīḥ Muslim</em>, vol. 15, p. 15)."
+   "In the report from Buraydah in Sahih Muslim, the warning concerns a game played with dice. Al-Nawawi records that Malik and Ahmad held chess forbidden. His own Shafiʿi school considered it disliked but permissible."
   ],
   "misread": "",
-  "sources": [],
+  "sources": [
+   "Where does chess enter the argument? <a href=\"https://shamela.ws/book/1711/3287\">Al-Nawawi, <em>Sharḥ Ṣaḥīḥ Muslim</em>, vol. 15, p. 15</a>, identifies the move from backgammon to chess as an analogy. The Arabic term in the report is <em>nardashīr</em>. The jurists disagree over whether the ruling for that game carries over to <em>shaṭranj</em>, chess."
+  ],
   "terms": [
    "gambling",
    "fiqh"
@@ -1062,7 +1070,8 @@
   ],
   "misread": "",
   "sources": [
-   "The oldest complete New Testament lacks passages that later Bibles printed as scripture and holds books later Bibles dropped. The gospel text grew and the list of books changed after it was copied."
+   "The ending of Mark and the story in John raise questions about the transmission of individual passages. The presence of Barnabas and the <em>Shepherd</em> raises a different question about the contents of the volume.",
+   "The <a href=\"https://www.codexsinaiticus.org/en/codex/content.aspx\">Codex Sinaiticus Project’s inventory</a> distinguishes the New Testament from the two works that follow it. Compare the <em>Shepherd</em> here with its place in <a href=\"https://www.newadvent.org/fathers/2806039.htm\">Athanasius’ letter, section 7</a>. The manuscript tells us which works the copyists put together. The bishop tells us which ones he regarded as scripture."
   ],
   "terms": [
    "bible",
@@ -1072,7 +1081,8 @@
   "articles": [
    "oldest-bible-codices",
    "manuscript-transmission",
-   "comma-johanneum"
+   "comma-johanneum",
+   "earliest-new-testament-lists"
   ],
   "aliases": [
    "Sinaiticus"

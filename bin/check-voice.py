@@ -3,7 +3,8 @@
 owner's anti-AI writing style (.claude/skills/anti-ai-writing-style/SKILL.md,
 sections 3A to 3G and 4W): banned vocabulary, dead phrases and transitions,
 engagement bait, contractions, em dashes, negative parallelisms, decorative
-emoji, the bold lead-in shape and unfilled placeholders.
+emoji, the bold lead-in shape and unfilled placeholders. Also flags stock
+introductions and generic or duplicated closing invitations in excerpts.
 
 Quotations are exempt (the skill keeps a source's wording), so text inside
 quotation marks, <blockquote> and <q> is removed before the checks, as are
@@ -117,10 +118,15 @@ def sources():
     for k, a in json.load(open(os.path.join(ROOT, 'inc', 'data', 'abstracts.json'), encoding='utf-8')).items():
         yield 'abstract:' + k, a
     q = json.load(open(os.path.join(ROOT, 'inc', 'data', 'questions.json'), encoding='utf-8'))
-    for i, item in enumerate(q if isinstance(q, list) else q.get('questions', [])):
-        for k in ('q', 'a', 'question', 'answer', 'short'):
-            if isinstance(item, dict) and isinstance(item.get(k), str):
-                yield 'question:%d' % i, item[k]
+    # The live data groups questions by subject. Keep older flat files readable.
+    groups = q if isinstance(q, dict) and 'questions' not in q else {
+        'questions': {'items': q if isinstance(q, list) else q['questions']}
+    }
+    for group, section in groups.items():
+        for i, item in enumerate(section.get('items', [])):
+            for k in ('q', 'a', 'question', 'answer', 'short'):
+                if isinstance(item.get(k), str):
+                    yield 'question:%s:%d:%s' % (group, i, k), item[k]
     for slug, rec in json.load(open(os.path.join(ROOT, 'inc', 'images-data.json'), encoding='utf-8')).items():
         for img in ([rec.get('featured')] if rec.get('featured') else []) + rec.get('inline', []):
             yield 'caption:' + slug, img.get('caption', '') + ' ' + img.get('alt', '')
@@ -151,13 +157,47 @@ def sources():
             yield 'doc:' + f, t
 
 
+STOCK_ENDINGS = {
+    'read on', 'read them', 'read the sources', 'weigh the answers',
+    'see the evidence', 'read the list', 'read the case', 'read their stories',
+}
+STOCK_LEAD = re.compile(r'\bthis article aims to provide context (?:to|for)\b', re.I)
+
+
+def check_editorial_copy(loc, raw, endings):
+    """Check authorial copy only. Keep quotations, notes and abstracts out."""
+    if loc.startswith('article:'):
+        lead = raw.split('<!-- wp:bestofislam/entry', 1)[0]
+        lead = ' '.join(strip_quotes(lead).split())
+        match = STOCK_LEAD.search(lead)
+        if match:
+            return dict(rule='stock-lead', loc=loc, match=match.group(), context=lead[:240])
+    if not loc.startswith('excerpt:'):
+        return
+    plain = ' '.join(html.unescape(re.sub('<[^>]+>', '', raw)).split())
+    last = re.split(r'(?<=[.!?])\s+', plain)[-1]
+    key = last.casefold().rstrip('.?!…')
+    if not key:
+        return
+    if key in STOCK_ENDINGS:
+        return dict(rule='stock-invitation', loc=loc, match=last, context=plain)
+    if key in endings:
+        return dict(rule='repeated-invitation', loc=loc, match=last,
+                    context='Also used in ' + endings[key] + ' | ' + plain)
+    endings[key] = loc
+
+
 def audit():
     allow = {}
     p = os.path.join(ROOT, 'bin', 'voice-allow.json')
     if os.path.exists(p):
         allow = json.load(open(p, encoding='utf-8'))
     hits = []
+    endings = {}
     for loc, raw in sources():
+        issue = check_editorial_copy(loc, raw or "", endings)
+        if issue:
+            hits.append(issue)
         text = strip_quotes(raw or '')
         for name, rx in RULES:
             for m in rx.finditer(text):

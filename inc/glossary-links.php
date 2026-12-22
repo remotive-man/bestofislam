@@ -46,7 +46,7 @@ function boi_gl_stoplist() {
 		'gospel', 'gospels', 'fables', 'cartoons', 'handicapped', 'fairness', 'compassion', 'bequests', 'id', 'eid',
 		// These English words also occur as ordinary verbs and nouns.
 		// Keep the Arabic names and deliberate links available to the editor.
-		'trust', 'trusts', 'government', 'religion', 'heart', 'death', 'migration', 'emigration', 'ignorance',
+		'trust', 'trusts', 'custom', 'customs', 'government', 'religion', 'heart', 'death', 'migration', 'emigration', 'ignorance',
 		// Most often Imam Ahmad ibn Hanbal (Musnad Ahmad), not the Prophet's name.
 		'ahmad', 'aḥmad', 'ahmed',
 		// Everyday words the owner does not want linked (2026-11-23).
@@ -309,7 +309,7 @@ function boi_gl_part_of_name( $tok, $start, $end, $name = true ) {
  * @return array
  */
 function boi_gl_map() {
-	$key = 'boi_gl_map_n2_' . BOI_GLOSSARY_VERSION;
+	$key = 'boi_gl_map_n3_' . BOI_GLOSSARY_VERSION;
 	$map = get_transient( $key );
 
 	if ( is_array( $map ) ) {
@@ -325,7 +325,7 @@ function boi_gl_map() {
 		$pages = get_pages( array( 'child_of' => $parent->ID, 'post_status' => 'publish' ) );
 
 		foreach ( $pages as $page ) {
-			if ( ! empty( $page->post_password ) || boi_is_unlisted( $page ) ) {
+			if ( ! boi_glossary_public_link( $page ) ) {
 				continue;
 			}
 			$names = array_merge( array( $page->post_title ), (array) get_post_meta( $page->ID, '_boi_term_aliases', true ) );
@@ -334,7 +334,8 @@ function boi_gl_map() {
 				$name = trim( (string) $name );
 				$low  = function_exists( 'mb_strtolower' ) ? mb_strtolower( $name ) : strtolower( $name );
 
-				if ( strlen( $name ) < 4 || in_array( $low, $stop, true ) || isset( $seen[ $low ] ) ) {
+				// Urf is the short alias for ʿUrf. The pattern accepts an initial ʿayn.
+				if ( ( strlen( $name ) < 4 && 'urf' !== $low ) || in_array( $low, $stop, true ) || isset( $seen[ $low ] ) ) {
 					continue;
 				}
 
@@ -362,7 +363,7 @@ function boi_gl_map() {
 
 /** Forget the map when a Glossary page changes. */
 function boi_gl_flush( $post_id = 0 ) {
-	delete_transient( 'boi_gl_map_n2_' . BOI_GLOSSARY_VERSION );
+	delete_transient( 'boi_gl_map_n3_' . BOI_GLOSSARY_VERSION );
 }
 add_action( 'save_post_page', 'boi_gl_flush' );
 add_action( 'trashed_post', 'boi_gl_flush' );

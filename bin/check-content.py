@@ -24,6 +24,8 @@ import os
 import re
 import sys
 
+from content_checks import check_text
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 errors = []
 
@@ -113,12 +115,20 @@ for item in seed_items:
         errors.append('seed: "%s" publish_on %s shares a day with another article' % (item.get('slug'), when))
     scheduled_days.add(t.date())
     schedule[item.get('slug')] = t
-for slug, t in schedule.items():
+# Check unscheduled articles too. A link added today to an older post may
+# point to any article already released when this bundle goes out.
+now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+for item in seed_items:
+    slug = item.get('slug')
+    if not slug:
+        continue
+    t = max(schedule.get(slug, now), now)
     try:
         body = json.load(open(os.path.join(ROOT, 'content', slug + '.json'), encoding='utf-8')).get('content', '')
     except (OSError, ValueError):
         continue
-    for target in sorted(set(re.findall(r'href=\"/([a-z0-9-]+)/\"', body))):
+    links = re.findall(r"""\bhref=["'](?:https?://(?:www\.)?bestofislam\.org)?/([a-z0-9-]+)/?(?=["'?#])""", body, re.I)
+    for target in sorted(set(links)):
         if target in schedule and schedule[target] > t:
             errors.append('content/%s.json: links to "%s", which is scheduled after it (%s)' % (slug, target, schedule[target].date()))
 
@@ -236,14 +246,20 @@ try:
 except (KeyError, TypeError, OSError, ValueError) as exc:
     errors.append('glossary merges or questions: %s' % exc)
 
-# A date label must never split a number into two pieces.
+# Decode JSON before looking for broken figures and nested links.
 for folder in ('content', 'inc/glossary-data', 'inc/data'):
     for path in sorted(glob.glob(os.path.join(ROOT, folder, '*.json'))):
         with open(path, encoding='utf-8') as stream:
-            for broken in re.findall(r'\b\d+\s+(?:CE|BCE|AH|BH)[,.]\d+', stream.read()):
-                errors.append('%s: date marker in number %s' % (os.path.relpath(path, ROOT), broken))
+            try:
+                for issue in check_text(json.load(stream)):
+                    errors.append('%s: %s' % (os.path.relpath(path, ROOT), issue))
+            except json.JSONDecodeError as exc:
+                errors.append('%s: invalid JSON (%s)' % (os.path.relpath(path, ROOT), exc))
 
 # Article content.
+# Block attributes are JSON nested inside the article string. A valid outer
+# file can still lose its heading, anchor and voting key during rendering.
+entry_ids = {}
 for path in sorted(glob.glob(os.path.join(ROOT, 'content', '*.json'))):
     rel = os.path.relpath(path, ROOT)
     try:
@@ -251,6 +267,19 @@ for path in sorted(glob.glob(os.path.join(ROOT, 'content', '*.json'))):
     except (json.JSONDecodeError, KeyError, TypeError) as e:
         errors.append('%s: invalid article JSON (%s)' % (rel, e))
         continue
+    for match in re.finditer(r'<!-- wp:bestofislam/entry\b(.*?)-->', c, re.S):
+        try:
+            attrs = json.loads(match.group(1))
+            uid = attrs['entryId']
+            if not isinstance(uid, str) or not re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', uid, re.I):
+                raise ValueError('invalid entryId')
+            if not isinstance(attrs.get('title'), str) or not attrs['title'].strip():
+                raise ValueError('missing entry title')
+            if uid.lower() in entry_ids:
+                raise ValueError('duplicate entryId also in ' + entry_ids[uid.lower()])
+            entry_ids[uid.lower()] = rel
+        except (ValueError, TypeError, KeyError) as exc:
+            errors.append('%s: invalid entry block at offset %d (%s)' % (rel, match.start(), exc))
     if c.count('<!-- wp:bestofislam/entry') != c.count('<!-- /wp:bestofislam/entry -->'):
         errors.append('%s: unbalanced entry blocks' % rel)
     if c.count('<!-- wp:paragraph') != c.count('<!-- /wp:paragraph -->'):

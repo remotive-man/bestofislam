@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 
 require_once BOI_DIR . '/inc/glossary-data.php';
 
-const BOI_GLOSSARY_VERSION = '38';
+const BOI_GLOSSARY_VERSION = '39';
 
 /** Entries created or refreshed per request, so a large glossary seeds in steps. */
 const BOI_GLOSSARY_BATCH = 30;
@@ -250,8 +250,8 @@ function boi_glossary_entry_url( $slug ) {
 
 	if ( $parent ) {
 		// Pages are found by their path, parent included.
-		$found = get_page_by_path( get_page_uri( $parent ) . '/' . $slug );
-		$url   = ( $found && 'publish' === $found->post_status ) ? get_permalink( $found ) : '';
+		$found = get_page_by_path( get_page_uri( $parent ) . '/' . $slug, OBJECT, array( 'page' ) );
+		$url   = boi_glossary_public_link( $found ) ? get_permalink( $found ) : '';
 	}
 
 	$cache[ $slug ] = $url;
@@ -395,6 +395,12 @@ function boi_glossary_fingerprint( $post ) {
 	return boi_content_fingerprint( $post->post_content . "\n" . $post->post_excerpt );
 }
 
+/** Only offer destinations readers can open without a password. */
+function boi_glossary_public_link( $post ) {
+	return $post && 'publish' === $post->post_status && empty( $post->post_password )
+		&& ! boi_is_unlisted_anywhere( $post );
+}
+
 /**
  * A spelling merge is reversible. Never send these entries through the old
  * slug migration, which permanently deletes a duplicate. Wait until the
@@ -412,15 +418,15 @@ function boi_glossary_merge_rules() {
 		$new    = $merge['target'];
 		$term   = boi_glossary_term_by_slug( $new );
 		$target = get_page_by_path( 'glossary/' . $new, OBJECT, array( 'page' ) );
-		if ( ! $term || ! $target || 'publish' !== $target->post_status || ! empty( $target->post_password )
-			|| boi_is_unlisted( $target ) || $term['title'] !== $target->post_title
-			|| ( $hashes[ $new ] ?? '' ) !== boi_glossary_fingerprint( $target ) ) {
+		if ( ! $term || ! boi_glossary_public_link( $target ) || $term['title'] !== $target->post_title
+			|| ( $hashes[ $new ] ?? '' ) !== boi_glossary_fingerprint( $target )
+			|| $hashes[ $new ] !== boi_content_fingerprint( boi_glossary_content( $term ) . "\n" . $term['def'] ) ) {
 			continue;
 		}
 
 		$source = get_page_by_path( 'glossary/' . $old, OBJECT, array( 'page' ) );
 		if ( $source && ( ! in_array( $source->post_status, array( 'publish', 'draft' ), true )
-			|| $source->post_title !== $merge['title'] || ! empty( $source->post_password )
+			|| boi_is_unlisted_anywhere( $source ) || $source->post_title !== $merge['title'] || ! empty( $source->post_password )
 			|| ( $hashes[ $old ] ?? '' ) !== boi_glossary_fingerprint( $source ) ) ) {
 			continue;
 		}
@@ -448,7 +454,7 @@ function boi_glossary_archive_merge( $rule ) {
 	if ( ! $page || 'draft' === $page->post_status ) {
 		return true;
 	}
-	if ( 'publish' !== $page->post_status || $page->post_title !== $merge['title'] || ! empty( $page->post_password )
+	if ( ! boi_glossary_public_link( $page ) || $page->post_title !== $merge['title']
 		|| ( get_option( 'boi_glossary_hashes', array() )[ $old ] ?? '' ) !== boi_glossary_fingerprint( $page ) ) {
 		return false;
 	}
@@ -599,13 +605,16 @@ function boi_glossary_write_entry( $t, $parent, $author, &$hashes ) {
 	$current = boi_glossary_fingerprint( $page );
 
 	if ( isset( $hashes[ $t['slug'] ] ) && $hashes[ $t['slug'] ] === $current && boi_content_fingerprint( $content . "\n" . $t['def'] ) !== $current ) {
-		boi_update_post(
+		$updated = boi_update_post(
 			array(
 				'ID'           => $page->ID,
 				'post_content' => $content,
 				'post_excerpt' => $t['def'],
 			)
 		);
+		if ( ! $updated || is_wp_error( $updated ) ) {
+			return false;
+		}
 		$hashes[ $t['slug'] ] = boi_glossary_fingerprint( get_post( $page->ID ) );
 	}
 
@@ -669,7 +678,7 @@ function boi_glossary_entries() {
 
 	$exclude = function_exists( 'boi_unlist_enabled' ) && boi_unlist_enabled() ? boi_unlisted_ids() : array();
 
-	return get_pages(
+	$pages = get_pages(
 		array(
 			'parent'       => $parent->ID,
 			'hierarchical' => 0,
@@ -679,6 +688,7 @@ function boi_glossary_entries() {
 			'exclude'     => $exclude,
 		)
 	);
+	return array_values( array_filter( $pages, 'boi_glossary_public_link' ) );
 }
 
 /**
@@ -1522,9 +1532,9 @@ function boi_render_term_related( $attributes ) {
 	$terms = '';
 
 	foreach ( (array) $attributes['terms'] as $slug ) {
-		$page = get_page_by_path( 'glossary/' . sanitize_title( $slug ), OBJECT, 'page' );
+		$page = get_page_by_path( 'glossary/' . sanitize_title( $slug ), OBJECT, array( 'page' ) );
 
-		if ( $page && 'publish' === $page->post_status && empty( $page->post_password ) && ! boi_is_unlisted( $page ) ) {
+		if ( boi_glossary_public_link( $page ) ) {
 			$terms .= sprintf( '<li><a href="%1$s">%2$s</a></li>', esc_url( get_permalink( $page ) ), esc_html( get_the_title( $page ) ) );
 		}
 	}
@@ -1539,9 +1549,9 @@ function boi_render_term_related( $attributes ) {
 		if ( $shown >= $max ) {
 			break;
 		}
-		$post = get_page_by_path( sanitize_title( $slug ), OBJECT, 'post' );
+		$post = get_page_by_path( sanitize_title( $slug ), OBJECT, array( 'post' ) );
 
-		if ( $post && 'publish' === $post->post_status && ( ! function_exists( 'boi_is_unlisted' ) || ! boi_is_unlisted( $post ) ) ) {
+		if ( boi_glossary_public_link( $post ) ) {
 			$articles .= sprintf( '<li><a href="%1$s">%2$s</a></li>', esc_url( get_permalink( $post ) ), esc_html( get_the_title( $post ) ) );
 			++$shown;
 		}
@@ -1689,9 +1699,9 @@ function boi_glossary_schema_nodes() {
 			$attrs = json_decode( $m[1], true );
 
 			foreach ( (array) ( isset( $attrs['terms'] ) ? $attrs['terms'] : array() ) as $slug ) {
-				$rel = get_page_by_path( 'glossary/' . sanitize_title( $slug ), OBJECT, 'page' );
+				$rel = get_page_by_path( 'glossary/' . sanitize_title( $slug ), OBJECT, array( 'page' ) );
 
-				if ( $rel && 'publish' === $rel->post_status ) {
+				if ( boi_glossary_public_link( $rel ) ) {
 					$related[] = get_permalink( $rel );
 				}
 			}
@@ -1703,9 +1713,9 @@ function boi_glossary_schema_nodes() {
 				if ( $shown >= $max ) {
 					break;
 				}
-				$rel = get_page_by_path( sanitize_title( $slug ), OBJECT, 'post' );
+				$rel = get_page_by_path( sanitize_title( $slug ), OBJECT, array( 'post' ) );
 
-				if ( $rel && 'publish' === $rel->post_status && ( ! function_exists( 'boi_is_unlisted' ) || ! boi_is_unlisted( $rel ) ) ) {
+				if ( boi_glossary_public_link( $rel ) ) {
 					$related[] = get_permalink( $rel );
 					++$shown;
 				}

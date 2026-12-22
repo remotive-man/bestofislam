@@ -3,6 +3,14 @@
 Authoritative record of architectural decisions for the Best of Islam child
 theme. Amend this file whenever a decision here is superseded.
 
+## 1.226.0 editorial decisions
+
+An article opens with the evidence or question that makes its argument distinct. Its card ends with a specific invitation, within the existing 150-character limit. The voice check compares closing sentences. The Display tab still controls the front-page choices. Without a usable selection, `boi_front_picks()` supplies three investigations with public reserves. Entry count no longer determines prominence.
+
+The review inventory counts checks recorded against each URL in the citation log. It distinguishes a dedicated source field, a reference embedded in an explanation and a claim checked against a passage. Each article and definition still requires an editorial decision before approval.
+
+Only a current, public, correctly synced destination can replace an old glossary spelling. Rank Math owns the redirects. The Site Kit AdSense filters in `inc/site-kit.php` can withhold a tag and leave existing exclusions intact. They never insert one or change indexing.
+
 ## Scope
 
 bestofislam.org, a listicle publication. Distinct from bestofislam.com, which
@@ -16,13 +24,13 @@ runs a separate theme.
 | Theme name and folder | Best of Islam, `bestofislam` (lower case on the server) |
 | Parent | Twenty Twenty-Five 1.5 or later (`Template: twentytwentyfive`) |
 | Licence | GNU GPL v3 or later (`style.css`, `readme.txt`, the full text in `LICENSE`) |
-| Version | 1.225.0, in `style.css`, `functions.php` (`BOI_VERSION`), `readme.txt` (Stable tag and changelog) and `CHANGELOG.md` |
+| Version | 1.226.0, in `style.css`, `functions.php` (`BOI_VERSION`), `readme.txt` (Stable tag and changelog) and `CHANGELOG.md` |
 | Requires | WordPress 6.7, PHP 8.4; tested on WordPress 7.1 |
 | Author for schema | Mohd Elfie Nieshaem Juferi (`style.css` Author, the `#author` Person) |
 | Text domain | `bestofislam` |
 | Settings | One option, `boi_settings` (`BOI_OPTION_KEY`); nine tabs under Appearance, Theme Options (`themes.php?page=boi-settings`): Display, Schema, Voting, Content, Search engines, Access, Security, Images, Errors. Contextual Links has its own screen (`boi_cl`) with Domains, Phrases and Rules |
 | Seeded content | 8 sections, 23 categories, 164 tags (lowercase names), 271 articles (`inc/data/seed.json`, `content/`), 8 pages, 45 questions (14 on the front page), 818 Glossary entries (`inc/glossary-data/`) |
-| Data versions | `BOI_GLOSSARY_VERSION` 38, `BOI_TERMS_VERSION` 4 |
+| Data versions | `BOI_GLOSSARY_VERSION` 39, `BOI_TERMS_VERSION` 4 |
 | Votes table | `{prefix}_boi_votes` |
 | Root `.htaccess` markers | `Block xmlrpc.php` (shared marker) and `Best of Islam: block direct file access` (`BOI_SEC_FILES_MARKER`) |
 | Drop-in marker | `Best of Islam error drop-in` (`BOI_ERR_MARKER`); static copies in `wp-content/bestofislam-errors/` |

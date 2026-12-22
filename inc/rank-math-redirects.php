@@ -146,7 +146,8 @@ function boi_rank_math_push_redirects() {
 			)
 		);
 
-		if ( $redirection->save() && ( ! function_exists( 'boi_glossary_archive_merge' ) || boi_glossary_archive_merge( $rule ) ) ) {
+		$saved = is_callable( array( $redirection, 'save' ) ) ? $redirection->save() : false;
+		if ( $saved && ! is_wp_error( $saved ) && ( ! function_exists( 'boi_glossary_archive_merge' ) || boi_glossary_archive_merge( $rule ) ) ) {
 			++$done;
 		} else {
 			++$failed;
